@@ -21,37 +21,6 @@ namespace Projeto360.Repositorio.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
-            modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
-                {
-                    b.Property<int>("SprintID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SprintID"), 1L, 1);
-
-                    b.Property<bool>("Ativo")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime>("DataFim")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("DataInicio")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Nome")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("Objetivo")
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
-
-                    b.HasKey("SprintID");
-
-                    b.ToTable("Sprints", (string)null);
-                });
-
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
                     b.Property<int>("ID")
@@ -73,15 +42,10 @@ namespace Projeto360.Repositorio.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("SprintID")
-                        .HasColumnType("int");
-
                     b.Property<int>("UsuarioID")
                         .HasColumnType("int");
 
                     b.HasKey("ID");
-
-                    b.HasIndex("SprintID");
 
                     b.HasIndex("UsuarioID");
 
@@ -123,25 +87,13 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
-                    b.HasOne("Projeto360.Dominio.Entidades.Sprints", "Sprint")
-                        .WithMany("Tarefas")
-                        .HasForeignKey("SprintID")
-                        .OnDelete(DeleteBehavior.SetNull);
-
                     b.HasOne("Projeto360.Dominio.Entidades.Usuario", "Usuario")
                         .WithMany("Tarefas")
                         .HasForeignKey("UsuarioID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Sprint");
-
                     b.Navigation("Usuario");
-                });
-
-            modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
-                {
-                    b.Navigation("Tarefas");
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Usuario", b =>
