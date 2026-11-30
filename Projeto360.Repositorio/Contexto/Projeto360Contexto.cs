@@ -9,7 +9,7 @@ public class Projeto360Contexto : DbContext
 {
     public DbSet<Usuario> Usuarios { get; set; }
     public DbSet<Tarefa> Tarefas { get; set; }
- 
+
     public Projeto360Contexto(DbContextOptions<Projeto360Contexto> options) : base(options)
     {
     }
