@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Projeto360.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3799a57ecbeb1f4ef88b74d7efb2bcacbb3549ac")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d8ccfeebf3d619b973b6751c11f83097efc96b6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Projeto360.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Projeto360.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
