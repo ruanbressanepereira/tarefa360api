@@ -31,3 +31,15 @@ C:\Users\Tarde\Desktop\Alunos\JoaoPedro\Projeto360\Projeto360.Dominio\obj\Debug\
 C:\Users\Tarde\Desktop\Alunos\JoaoPedro\Projeto360\Projeto360.Dominio\obj\Debug\net6.0\refint\Projeto360.Dominio.dll
 C:\Users\Tarde\Desktop\Alunos\JoaoPedro\Projeto360\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.pdb
 C:\Users\Tarde\Desktop\Alunos\JoaoPedro\Projeto360\Projeto360.Dominio\obj\Debug\net6.0\ref\Projeto360.Dominio.dll
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\bin\Debug\net6.0\Projeto360.Dominio.deps.json
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\bin\Debug\net6.0\Projeto360.Dominio.dll
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\bin\Debug\net6.0\Projeto360.Dominio.pdb
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.GeneratedMSBuildEditorConfig.editorconfig
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.AssemblyInfoInputs.cache
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.AssemblyInfo.cs
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.csproj.CoreCompileInputs.cache
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.sourcelink.json
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.dll
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\refint\Projeto360.Dominio.dll
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\Projeto360.Dominio.pdb
+C:\repositorios\Tarefa360.API\Tarefa360.API\Projeto360.Dominio\obj\Debug\net6.0\ref\Projeto360.Dominio.dll

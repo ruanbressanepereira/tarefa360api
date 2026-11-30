@@ -14,10 +14,10 @@ public class Projeto360Contexto : DbContext
     {
     }
 
-    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    // {
-    //     optionsBuilder.UseSqlServer("Server=DESKTOP-58UEHOH\\SQLEXPRESS01;Database=Projeto360;Trusted_Connection=True;TrustServerCertificate=True;");
-    // }
+     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+     {
+       
+     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

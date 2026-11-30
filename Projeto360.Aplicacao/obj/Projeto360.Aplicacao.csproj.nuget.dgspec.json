@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {}
+    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {
+    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
+        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
         "projectName": "Projeto360.Aplicacao",
-        "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
-        "packagesPath": "C:\\Users\\Tarde\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Aplicacao\\obj\\",
+        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
+        "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
+        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Tarde\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -29,14 +29,14 @@
             "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
-                "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
+              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
               },
-              "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
-                "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj"
+              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
+                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj"
               },
-              "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
-                "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Servicos\\Projeto360.Servicos.csproj"
+              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
+                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj"
               }
             }
           }
@@ -68,26 +68,40 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
+        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
         "projectName": "Projeto360.Dominio",
-        "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
-        "packagesPath": "C:\\Users\\Tarde\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\obj\\",
+        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
+        "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
+        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Tarde\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -131,26 +145,40 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
+    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
+        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
         "projectName": "Projeto360.Repositorio",
-        "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
-        "packagesPath": "C:\\Users\\Tarde\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Repositorio\\obj\\",
+        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
+        "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
+        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Tarde\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -165,8 +193,8 @@
             "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
-                "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
+              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
               }
             }
           }
@@ -206,6 +234,10 @@
               "target": "Package",
               "version": "[6.0.0, )"
             },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
             "Microsoft.EntityFrameworkCore.Tools": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
@@ -224,26 +256,40 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
+    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
+        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
         "projectName": "Projeto360.Servicos",
-        "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
-        "packagesPath": "C:\\Users\\Tarde\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Servicos\\obj\\",
+        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
+        "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
+        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Tarde\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -258,8 +304,8 @@
             "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
-                "projectPath": "C:\\Users\\Tarde\\Desktop\\Alunos\\JoaoPedro\\Projeto360\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
+              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
               }
             }
           }
@@ -297,12 +343,26 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
         }
       }
     }

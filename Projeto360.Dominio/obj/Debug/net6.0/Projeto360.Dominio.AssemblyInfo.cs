@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Projeto360.Dominio")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3799a57ecbeb1f4ef88b74d7efb2bcacbb3549ac")]
 [assembly: System.Reflection.AssemblyProductAttribute("Projeto360.Dominio")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Projeto360.Dominio")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
