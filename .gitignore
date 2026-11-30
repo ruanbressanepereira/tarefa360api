@@ -5,4 +5,5 @@ obj/
 .vscode/
 *.user
 *.suo
+.appsettings.Development.json
 '@ | Set-Content -Encoding utf8 .gitignore

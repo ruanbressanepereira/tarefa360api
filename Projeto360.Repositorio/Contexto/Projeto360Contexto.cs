@@ -14,14 +14,10 @@ public class Projeto360Contexto : DbContext
     {
     }
 
-    /// <summary>
-    /// Configures the database (and other options) to be used at runtime.
-    /// </summary>
-    /// <param name="optionsBuilder">A builder used to create or modify options for the context.</param>
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        optionsBuilder.UseSqlServer("Server=localhost;Database=Projeto360;Trusted_Connection=True;TrustServerCertificate=True;");
-    }
+     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+     {
+       
+     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using Projeto360.Dominio.Entidades;
-using Projeto360.Repositorio.Migrations;
 
 namespace DataAccess.Repositorio
 {

@@ -37,7 +37,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers();
 
 //Adicionar o serviço de banco de dados
-builder.Services.AddDbContext<Projeto360Contexto>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<Projeto360Contexto>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

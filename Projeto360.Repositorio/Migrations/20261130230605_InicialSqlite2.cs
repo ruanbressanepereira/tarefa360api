@@ -4,7 +4,7 @@
 
 namespace Projeto360.Repositorio.Migrations
 {
-    public partial class RemoveAtivo : Migration
+    public partial class InicialSqlite2 : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
