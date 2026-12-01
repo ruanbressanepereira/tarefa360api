@@ -40,6 +40,7 @@ namespace Projeto360.Aplicacao
 
             usuarioDominio.Nome = usuario.Nome;
             usuarioDominio.Email = usuario.Email;
+            usuarioDominio.TipoUsuario = usuario.TipoUsuario;
 
             await _usuarioRepositorio.AtualizarAsync(usuarioDominio);
         }
