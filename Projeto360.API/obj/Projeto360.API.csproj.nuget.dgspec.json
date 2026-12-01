@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj": {}
+    "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj": {}
   },
   "projects": {
-    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj": {
+    "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj",
+        "projectUniqueName": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj",
         "projectName": "Projeto360.API",
-        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj",
+        "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.API\\Projeto360.API.csproj",
         "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
-        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.API\\obj\\",
+        "outputPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.API\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -26,17 +26,16 @@
         },
         "frameworks": {
           "net6.0": {
-            "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj"
               },
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
               },
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj"
               }
             }
           }
@@ -45,17 +44,10 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.400"
+        }
       },
       "frameworks": {
         "net6.0": {
-          "framework": "net6.0",
           "targetAlias": "net6.0",
           "dependencies": {
             "Microsoft.EntityFrameworkCore.Design": {
@@ -79,29 +71,10 @@
             "net47",
             "net471",
             "net472",
-            "net48",
-            "net481"
+            "net48"
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -110,18 +83,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100-rc.2.21505.57\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {
+    "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
+        "projectUniqueName": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
         "projectName": "Projeto360.Aplicacao",
-        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
+        "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Aplicacao\\Projeto360.Aplicacao.csproj",
         "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
-        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Aplicacao\\obj\\",
+        "outputPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Aplicacao\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -136,17 +109,16 @@
         },
         "frameworks": {
           "net6.0": {
-            "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
               },
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj"
               },
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj"
               }
             }
           }
@@ -155,17 +127,10 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.400"
+        }
       },
       "frameworks": {
         "net6.0": {
-          "framework": "net6.0",
           "targetAlias": "net6.0",
           "imports": [
             "net461",
@@ -173,42 +138,27 @@
             "net47",
             "net471",
             "net472",
-            "net48",
-            "net481"
+            "net48"
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100-rc.2.21505.57\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+    "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
+        "projectUniqueName": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
         "projectName": "Projeto360.Dominio",
-        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
+        "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj",
         "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
-        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\obj\\",
+        "outputPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -223,7 +173,6 @@
         },
         "frameworks": {
           "net6.0": {
-            "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {}
           }
@@ -232,17 +181,10 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.400"
+        }
       },
       "frameworks": {
         "net6.0": {
-          "framework": "net6.0",
           "targetAlias": "net6.0",
           "imports": [
             "net461",
@@ -250,42 +192,27 @@
             "net47",
             "net471",
             "net472",
-            "net48",
-            "net481"
+            "net48"
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100-rc.2.21505.57\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
+    "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
+        "projectUniqueName": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
         "projectName": "Projeto360.Repositorio",
-        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
+        "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\Projeto360.Repositorio.csproj",
         "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
-        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Repositorio\\obj\\",
+        "outputPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Repositorio\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -300,11 +227,10 @@
         },
         "frameworks": {
           "net6.0": {
-            "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
               }
             }
           }
@@ -313,17 +239,10 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.400"
+        }
       },
       "frameworks": {
         "net6.0": {
-          "framework": "net6.0",
           "targetAlias": "net6.0",
           "dependencies": {
             "Microsoft.EntityFrameworkCore": {
@@ -361,42 +280,27 @@
             "net47",
             "net471",
             "net472",
-            "net48",
-            "net481"
+            "net48"
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100-rc.2.21505.57\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
+    "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
+        "projectUniqueName": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
         "projectName": "Projeto360.Servicos",
-        "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
+        "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Servicos\\Projeto360.Servicos.csproj",
         "packagesPath": "C:\\Users\\Noite\\.nuget\\packages\\",
-        "outputPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Servicos\\obj\\",
+        "outputPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Servicos\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Noite\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -411,11 +315,10 @@
         },
         "frameworks": {
           "net6.0": {
-            "framework": "net6.0",
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
-                "projectPath": "C:\\repositorios\\Tarefa360.API\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
+              "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj": {
+                "projectPath": "C:\\Alunos\\Ruan\\repositorios\\Tarefa360.API\\Projeto360.Dominio\\Projeto360.Dominio.csproj"
               }
             }
           }
@@ -424,17 +327,10 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.400"
+        }
       },
       "frameworks": {
         "net6.0": {
-          "framework": "net6.0",
           "targetAlias": "net6.0",
           "dependencies": {
             "Newtonsoft.Json": {
@@ -448,31 +344,16 @@
             "net47",
             "net471",
             "net472",
-            "net48",
-            "net481"
+            "net48"
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[6.0.36, 6.0.36]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.100-rc.2.21505.57\\RuntimeIdentifierGraph.json"
         }
       }
     }

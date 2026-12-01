@@ -56,7 +56,8 @@ namespace Projeto360.API
                 {
                     Id = usuarioDominio.Id,
                     Nome = usuarioDominio.Nome,
-                    Email = usuarioDominio.Email
+                    Email = usuarioDominio.Email,
+                    TipoUsuario = usuarioDominio.TipoUsuario
                 };
 
                 return Ok(usuarioResposta);
@@ -78,7 +79,8 @@ namespace Projeto360.API
                 {
                     Id = usuario.ID,
                     Nome = usuario.Nome,
-                    Email = usuario.Email
+                    Email = usuario.Email,
+                    TipoUsuario = usuario.TipoUsuario
                 };
 
                 await _usuarioAplicacao.AtualizarAsync(usuarioDominio);
@@ -158,7 +160,8 @@ namespace Projeto360.API
                 {
                     Id = usuario.Id,
                     Nome = usuario.Nome,
-                    Email = usuario.Email
+                    Email = usuario.Email,
+                    TipoUsuario = usuario.TipoUsuario
                 }).ToList();
 
                 return Ok(usuarios);
@@ -177,7 +180,6 @@ namespace Projeto360.API
             {
                 List<TiposUsuarioResponse> ListaTipos = new List<TiposUsuarioResponse>();
 
-                var tiposUsuario = Enum.GetNames(typeof(TiposUsuario));
                 var valores = Enum.GetValues(typeof(TiposUsuario)).Cast<int>().ToArray();
 
                 foreach (TiposUsuario lista in valores)
