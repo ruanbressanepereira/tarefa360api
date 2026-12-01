@@ -8,6 +8,7 @@ public class Projeto360Contexto : DbContext
 {
     public DbSet<Usuario> Usuarios { get; set; }
     public DbSet<Tarefa> Tarefas { get; set; }
+    public DbSet<Projeto> Projetos {get; set;}
 
     public Projeto360Contexto(DbContextOptions<Projeto360Contexto> options) : base(options)
     {
@@ -22,5 +23,6 @@ public class Projeto360Contexto : DbContext
     {
         modelBuilder.ApplyConfiguration(new UsuarioConfiguracoes());
         modelBuilder.ApplyConfiguration(new TarefaConfiguracoes());
+        modelBuilder.ApplyConfiguration(new ProjetoConfiguracoes());
     }
 }
