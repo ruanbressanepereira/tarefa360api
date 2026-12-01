@@ -81,7 +81,8 @@ namespace Projeto360.API
                     Id = usuario.ID,
                     Nome = usuario.Nome,
                     Email = usuario.Email,
-                    TipoUsuario = usuario.TipoUsuario
+                    TipoUsuario = usuario.TipoUsuario,
+                    Senha = usuario.Senha
                 };
 
                 await _usuarioAplicacao.AtualizarAsync(usuarioDominio);
