@@ -1,6 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure.Internal;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Microsoft.Extensions.Options;
 using Projeto360.Dominio.Entidades;
 using Projeto360.Repositorio.Configuracoes;
@@ -9,6 +10,7 @@ public class Projeto360Contexto : DbContext
 {
     public DbSet<Usuario> Usuarios { get; set; }
     public DbSet<Tarefa> Tarefas { get; set; }
+    public DbSet<Sprints> Sprints {get; set; }
 
     public Projeto360Contexto(DbContextOptions<Projeto360Contexto> options) : base(options)
     {

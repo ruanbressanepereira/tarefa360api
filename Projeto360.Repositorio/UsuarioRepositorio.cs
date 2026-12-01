@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Projeto360.Dominio.Entidades;
-using System.Threading.Tasks;
 
 namespace DataAccess.Repositorio
 {

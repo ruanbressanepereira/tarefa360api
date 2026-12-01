@@ -11,7 +11,7 @@ namespace Projeto360.Dominio.Entidades
         public string Email {get; set; }
         public string Senha {get; set; }
         public bool Ativo {get; set; }
-       public ICollection<Tarefa> Tarefas { get; set; } = new List<Tarefa>();
+        public ICollection<Tarefa> Tarefas { get; set; } = new List<Tarefa>();
 
         public Usuario()
         {
