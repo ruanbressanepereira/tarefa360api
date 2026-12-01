@@ -29,7 +29,8 @@ namespace Projeto360.API
                 {
                     Nome = usuarioCriar.Nome,
                     Email = usuarioCriar.Email,
-                    Senha = usuarioCriar.Senha
+                    Senha = usuarioCriar.Senha,
+                    TipoUsuario = usuarioCriar.TipoUsuario
                 };
                 var usuarioID = await _usuarioAplicacao.CriarAsync(usuarioDominio);
 
