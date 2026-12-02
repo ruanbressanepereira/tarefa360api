@@ -33,6 +33,4 @@ namespace DataAccess.Repositorio
             return await _contexto.Usuarios.Where(u => u.Ativo == ativo).ToListAsync();
         }
     }
-
-
 }
