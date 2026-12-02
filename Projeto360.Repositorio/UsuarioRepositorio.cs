@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Projeto360.Dominio.Entidades;
-using System.Threading.Tasks;
 
 namespace DataAccess.Repositorio
 {
@@ -34,6 +33,4 @@ namespace DataAccess.Repositorio
             return await _contexto.Usuarios.Where(u => u.Ativo == ativo).ToListAsync();
         }
     }
-
-
 }

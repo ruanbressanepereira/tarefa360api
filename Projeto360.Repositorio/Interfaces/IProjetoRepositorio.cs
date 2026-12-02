@@ -4,7 +4,6 @@ public interface IProjetoRepositorio
 {
     Task<int> SalvarAsync(Projeto projeto);
     Task AtualizarAsync(Projeto projeto);
-    Task<Usuario> ObterAsync(int projetoId);
+    Task<Projeto> ObterAsync(int projetoId, bool Ativo);
     Task<IEnumerable<Projeto>> ListarAsync(bool ativo);
-    
 }

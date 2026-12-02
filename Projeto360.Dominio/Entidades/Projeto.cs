@@ -16,5 +16,9 @@ namespace Projeto360.Dominio.Entidades
         {
             Ativo = true;
         }
+        public void Restaurar()
+        {
+            Ativo = true;
+        }
     }
 }
