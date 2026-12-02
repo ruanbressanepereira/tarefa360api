@@ -21,10 +21,6 @@ namespace Projeto360.Aplicacao
             {
                 throw new Exception("Nome não pode ser vazio.");
             }
-            if (string.IsNullOrEmpty(projeto.Descricao))
-            {
-                throw new Exception("Descrição não pode ser vazia.");
-            }
 
             ValidarInformaçõesProjeto(projeto);
 
