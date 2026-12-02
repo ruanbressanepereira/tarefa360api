@@ -199,6 +199,4 @@ namespace Projeto360.API
 
 
     }
-
-
 }
