@@ -36,10 +36,16 @@ namespace Projeto360.Aplicacao
                 throw new Exception("Usuário não encontrado!");
             }
 
+            if (usuarioDominio.Senha != usuario.Senha)
+            {
+                throw new Exception("Senha inválida!");
+            }
+
             ValidarInformaçõesUsuario(usuario);
 
             usuarioDominio.Nome = usuario.Nome;
             usuarioDominio.Email = usuario.Email;
+            usuarioDominio.TipoUsuario = usuario.TipoUsuario;
 
             await _usuarioRepositorio.AtualizarAsync(usuarioDominio);
         }

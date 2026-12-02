@@ -95,6 +95,10 @@ namespace Projeto360.Repositorio.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("Senha");
 
+                    b.Property<int>("TipoUsuario")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("TipoUsuario");
+
                     b.HasKey("Id");
 
                     b.ToTable("Usuarios", (string)null);
