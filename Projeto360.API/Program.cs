@@ -12,11 +12,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddScoped<IUsuarioAplicacao, UsuarioAplicacao>();
 builder.Services.AddScoped<ITarefaAplicacao, TarefaAplicacao>();
+builder.Services.AddScoped<IProjetoAplicacao, ProjetoAplicacao>();
 
 
 //Adicione as interfaces de banco de dados
 builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 builder.Services.AddScoped<ITarefaRepositorio, TarefaRepositorio>();
+builder.Services.AddScoped<IProjetoRepositorio, ProjetoRepositorio>();
 
 
 //Adicione os serviços
