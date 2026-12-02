@@ -40,6 +40,30 @@ namespace Projeto360.Repositorio.Migrations
                     b.ToTable("Projetos", (string)null);
                 });
 
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DataFim")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DataInicio")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Sprints", (string)null);
+                });
+
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
                     b.Property<int>("ID")
