@@ -13,9 +13,12 @@ namespace Projeto360.Repositorio.Configuracoes
             builder.Property(h => h.Id).HasColumnName("Id").IsRequired();
             builder.Property(h => h.Nome).HasColumnName("Nome").IsRequired();
             builder.Property(h => h.Estado).HasColumnName("EstadoAtual").IsRequired();
-            builder.Property(h => h.ProjetoId).HasColumnName("ProjetoId").IsRequired();
-            builder.Property(h => h.SprintId).HasColumnName("SprintId").IsRequired();
-            builder.Property(h => h.UsuarioId).HasColumnName("UsuarioId").IsRequired();
+
+            builder.HasOne(h => h.projeto).WithMany(p => p.Historias).HasForeignKey(h => h.ProjetoId);
+
+            // Ainda não necessário:
+            // builder.Property(h => h.SprintId).HasColumnName("SprintId").IsRequired();
+            // builder.Property(h => h.UsuarioId).HasColumnName("UsuarioId").IsRequired();
         }
     }
 }
