@@ -1,0 +1,118 @@
+
+
+using Microsoft.AspNetCore.Mvc;
+using Projeto360.API.Models.Request;
+using Projeto360.Aplicacao;
+using Projeto360.Dominio.Entidades;
+
+namespace Projeto360.API
+{
+    [ApiController]
+    [Route("[controller]")]
+    public class HistoriaController : ControllerBase
+    {
+        IHistoriaAplicacao _historiaAplicacao;
+
+        public HistoriaController(IHistoriaAplicacao historiaAplicacao)
+        {
+            _historiaAplicacao = historiaAplicacao;
+        }
+
+        [HttpPost]
+        [Route("Criar")]
+        public async Task<ActionResult> Post([FromBody]HistoriaCriar historia)
+        {
+            try
+            {
+                Historia historiaParaCriar = new Historia { Nome = historia.Nome, ProjetoId = historia.ProjetoId, Estado = historia.Estado, UsuarioId = historia.UsuarioId, SprintId = historia.SprintId };
+
+                historiaParaCriar.Id = await _historiaAplicacao.SalvarAsync(historiaParaCriar);
+
+                return Ok(historiaParaCriar.Id);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest($"Um erro ocorreu ao tentar criar a história: {ex.Message}");
+            }
+        }
+
+        [HttpGet]
+        [Route("Obter/{Id}")]
+        public async Task<ActionResult> Get([FromRoute]int Id)
+        {
+            try
+            {
+                Historia historia = await _historiaAplicacao.ObterAsync(Id, true);
+                return Ok(historia);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest($"Um erro ocorreu ao tentar encontrar a história: {ex.Message}");
+            }
+        }
+
+        [HttpDelete]
+        [Route("Deletar/{Id}")]
+        public async Task<IActionResult> Delete ([FromRoute]int Id)
+        {
+            try
+            {
+                Historia historia = await _historiaAplicacao.ObterAsync(Id, true);
+
+                await _historiaAplicacao.DeletarAsync(Id);
+                
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet]
+        [Route("Listar/{Ativo}")]
+        public async Task<ActionResult> Listar ([FromRoute]bool Ativo)
+        {
+            try
+            {
+                return Ok(await _historiaAplicacao.ListarAsync(Ativo));
+            }
+            catch
+            {
+                return BadRequest();
+            }
+        }
+
+        [HttpPut]
+        [Route("atualizar")]
+        public async Task<ActionResult> Put(Historia historia)
+        {
+            try
+            {
+                await _historiaAplicacao.AtualizarAsync(historia);
+
+                return NoContent();
+            }
+            catch(Exception ex)
+            {
+                return BadRequest($"Um erro ocorreu ao tentar atualizar a história: {ex}");
+            }
+        }
+
+        [HttpPut]
+        [Route("restaurar/{Id}")]
+        public async Task<ActionResult> Restaurar ([FromRoute] int Id)
+        {
+            try
+            {
+               await _historiaAplicacao.RestaurarAsync(Id);
+
+               return NoContent();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest($"Um erro ocorreu ao restaurar a história: {ex.Message}");
+            }
+        }
+    }
+}
