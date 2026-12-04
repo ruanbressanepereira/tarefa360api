@@ -5,19 +5,11 @@ namespace Projeto360.Aplicacao
 {
     public class TarefaAplicacao : ITarefaAplicacao
     {
-        // private readonly IJsonPlaceHolder _jsonPlaceHolderServico;
         private readonly ITarefaRepositorio _tarefaRepositorio;
-
-        // public TarefaAplicacao(IJsonPlaceHolder jsonPlaceHolderServico)
-        // {
-        //     _jsonPlaceHolderServico = jsonPlaceHolderServico;
-        // }
-
         public TarefaAplicacao(ITarefaRepositorio tarefaRepositorio)
         {
             _tarefaRepositorio = tarefaRepositorio;
         }
-
 
         public async Task<int> CriarTarefaAsync(Tarefa tarefa)
         {

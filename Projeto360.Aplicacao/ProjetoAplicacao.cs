@@ -56,9 +56,9 @@ namespace Projeto360.Aplicacao
             return projetoDominio;
         }
 
-        public async Task DeletarProjetoAsync(int ProjetoId)
+        public async Task DeletarProjetoAsync(int projetoId)
         {
-            var projetoDominio = await _ProjetoRepositorio.ObterAsync(ProjetoId, true);
+            var projetoDominio = await _ProjetoRepositorio.ObterAsync(projetoId, true);
 
             if (projetoDominio == null)
             {
@@ -70,9 +70,9 @@ namespace Projeto360.Aplicacao
             await _ProjetoRepositorio.AtualizarAsync(projetoDominio);
         }
 
-        public async Task RestaurarProjetoAsync(int ProjetoId)
+        public async Task RestaurarProjetoAsync(int projetoId)
         {
-            var projetoDominio = await _ProjetoRepositorio.ObterAsync(ProjetoId, false);
+            var projetoDominio = await _ProjetoRepositorio.ObterAsync(projetoId, false);
 
             if (projetoDominio == null)
             {
@@ -83,6 +83,7 @@ namespace Projeto360.Aplicacao
 
             await _ProjetoRepositorio.AtualizarAsync(projetoDominio);
         }
+
         public async Task<IEnumerable<Projeto>> ListarProjetoAsync(bool ativos)
         {
             return await _ProjetoRepositorio.ListarAsync(ativos);

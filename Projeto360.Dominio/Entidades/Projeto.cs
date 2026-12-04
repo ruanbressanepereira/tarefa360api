@@ -12,11 +12,13 @@ namespace Projeto360.Dominio.Entidades
         public void Deletar()
         {
             Ativo = false;
+            Sprints = new List<Sprints>();
         }
 
         public Projeto()
         {
             Ativo = true;
+
         }
         public void Restaurar()
         {
