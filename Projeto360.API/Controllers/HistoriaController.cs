@@ -70,12 +70,26 @@ namespace Projeto360.API
         }
 
         [HttpGet]
-        [Route("Listar/{Ativo}")]
-        public async Task<ActionResult> Listar ([FromRoute]bool Ativo)
+        [Route("Listar/{projetoId}")]
+        public async Task<ActionResult> Listar ([FromRoute]int projetoId)
         {
             try
             {
-                return Ok(await _historiaAplicacao.ListarAsync(Ativo));
+                return Ok(await _historiaAplicacao.ListarAsync(projetoId));
+            }
+            catch
+            {
+                return BadRequest();
+            }
+        }
+
+        [HttpGet]
+        [Route("ListarInativo/{projetoId}")]
+        public async Task<ActionResult> ListarInativo ([FromRoute]int projetoId)
+        {
+            try
+            {
+                return Ok(await _historiaAplicacao.ListarInativoAsync(projetoId));
             }
             catch
             {
