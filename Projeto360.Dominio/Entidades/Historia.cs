@@ -8,8 +8,9 @@ namespace Projeto360.Dominio.Entidades
         public int Id { get; set; }
         public string Nome { get; set; }
         public int ProjetoId { get; set; }
-        public int SprintId { get; set; }
-        public int UsuarioId { get; set; }
+        // public int SprintId { get; set; }
+        // public int UsuarioId { get; set; }
+        public Projeto? projeto {get; set;}
         public EstadoHistoria Estado { get; set; }
     }
 }

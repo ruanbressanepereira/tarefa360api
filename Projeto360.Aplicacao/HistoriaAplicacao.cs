@@ -45,9 +45,13 @@ public class HistoriaAplicacao : IHistoriaAplicacao
     public async Task RestaurarAsync(int historiaId)
     {
         Historia historia = await ObterAsync(historiaId, false);
+        if (historia == null)
+        throw new Exception("Historia não encontrada");
         historia.Estado = EstadoHistoria.Novo;
 
-        await AtualizarAsync(historia);
+        ValidarInformacoes(historia);
+        
+        await _historiaRepositorio.AtualizarAsync(historia);
     }
 
     public async Task<int> SalvarAsync(Historia historia)
