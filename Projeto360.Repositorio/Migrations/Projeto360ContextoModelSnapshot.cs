@@ -36,15 +36,9 @@ namespace Projeto360.Repositorio.Migrations
                         .HasColumnType("INTEGER")
                         .HasColumnName("ProjetoId");
 
-                    b.Property<int>("SprintId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("SprintId");
-
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("UsuarioId");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("ProjetoId");
 
                     b.ToTable("Historias", (string)null);
                 });
@@ -137,6 +131,17 @@ namespace Projeto360.Repositorio.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Historia", b =>
+                {
+                    b.HasOne("Projeto360.Dominio.Entidades.Projeto", "projeto")
+                        .WithMany("Historias")
+                        .HasForeignKey("ProjetoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("projeto");
+                });
+
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
                     b.HasOne("Projeto360.Dominio.Entidades.Usuario", "Usuario")
@@ -146,6 +151,11 @@ namespace Projeto360.Repositorio.Migrations
                         .IsRequired();
 
                     b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
+                {
+                    b.Navigation("Historias");
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Usuario", b =>
