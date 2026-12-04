@@ -16,6 +16,39 @@ namespace Projeto360.Repositorio.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "6.0.36");
 
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Historia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("Id");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("EstadoAtual");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("Nome");
+
+                    b.Property<int>("ProjetoId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("ProjetoId");
+
+                    b.Property<int>("SprintId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("SprintId");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("UsuarioId");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Historias", (string)null);
+                });
+
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
                 {
                     b.Property<int>("Id")
