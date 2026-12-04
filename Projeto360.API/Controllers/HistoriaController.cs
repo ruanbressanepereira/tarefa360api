@@ -85,7 +85,7 @@ namespace Projeto360.API
 
         [HttpPut]
         [Route("atualizar")]
-        public async Task<ActionResult> Put(Historia historia)
+        public async Task<ActionResult> Put([FromBody]Historia historia)
         {
             try
             {

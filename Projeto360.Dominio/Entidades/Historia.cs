@@ -12,5 +12,6 @@ namespace Projeto360.Dominio.Entidades
         // public int UsuarioId { get; set; }
         public Projeto? projeto {get; set;}
         public EstadoHistoria Estado { get; set; }
+
     }
 }
