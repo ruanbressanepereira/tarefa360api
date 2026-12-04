@@ -5,6 +5,7 @@ using Projeto360.API.Models.Response;
 using Projeto360.Aplicacao;
 using Projeto360.Dominio.Enumeradores;
 using Projeto360.API.Models.Respose;
+using Microsoft.EntityFrameworkCore;
 
 namespace Projeto360.API
 {
@@ -12,7 +13,6 @@ namespace Projeto360.API
     [Route("[controller]")]
     public class ProjetoController : ControllerBase
     {
-
         private readonly IProjetoAplicacao _projetoAplicacao;
 
         public ProjetoController(IProjetoAplicacao projetoAplicacao)
@@ -67,7 +67,7 @@ namespace Projeto360.API
             }
         }
 
-        
+
         [HttpPut]
         [Route("Atualizar")]
         public async Task<ActionResult> AtualizarAsync([FromBody] ProjetoAtualizar projeto)
@@ -146,5 +146,36 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpGet("BuscarPorNome/{nome}")]
+        public async Task<IActionResult> BuscarPorNomeAsync([FromRoute] string nome, CancellationToken ct)
+        {
+            try
+            {
+               // var query = _contexto.projetos.AsNoTracking().AsQueryable();
+               var query = new List<Projeto> ();
+               string nomeLimpo = "";
+
+            if (!string.IsNullOrWhiteSpace(nome))
+            {
+                query.AddRange(await _projetoAplicacao.ListarProjetoAsync(true));
+                nomeLimpo = $"{nome.Trim()}";
+            }
+            
+
+            var projetos = query.Where(p => p.Nome.Contains(nomeLimpo))
+                .OrderBy(p => p.Nome)
+                .Take(50);
+
+            return Ok(projetos);
+
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            
+        }
+
     }
 }
