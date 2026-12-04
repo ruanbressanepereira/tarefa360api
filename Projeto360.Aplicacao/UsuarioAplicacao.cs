@@ -119,6 +119,7 @@ namespace Projeto360.Aplicacao
 
             await _usuarioRepositorio.AtualizarAsync(usuarioDominio);
         }
+        
         public async Task<IEnumerable<Usuario>> ListarAsync(bool ativos)
         {
             return await _usuarioRepositorio.ListarAsync(ativos);

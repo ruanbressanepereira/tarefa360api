@@ -6,7 +6,7 @@ namespace Projeto360.Aplicacao
     {
         Task<int> CriarAsync(Sprints sprint);
         Task<Sprints> ObterAsync(int sprintId);
-        Task<Sprints> ObterPorNomeAsync(string SprintNome);
+        Task<List<Sprints>> ObterPorNomeAsync(string nomeSprint);
         Task AtualizarAsync(Sprints sprint);
         Task DeletarAsync(int sprintId);
         Task<IEnumerable<Sprints>> ListarAsync(bool ativos);

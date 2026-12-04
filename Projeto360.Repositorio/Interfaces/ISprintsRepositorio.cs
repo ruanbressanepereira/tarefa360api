@@ -5,7 +5,7 @@ public interface ISprintsRepositorio
     Task<int> SalvarAsync(Sprints sprints);
     Task<Sprints> ObterAsync(int sprintId);
     Task AtualizarAsync(Sprints sprints);
-    Task<Sprints> ObterPorNomeAsync(string nomeSprint);
+    Task<List<Sprints>> ObterPorNomeAsync(string nomeSprint);
     Task<IEnumerable<Sprints>> ListarAsync(bool ativos);
 
 }

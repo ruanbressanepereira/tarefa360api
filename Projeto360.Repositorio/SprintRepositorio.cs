@@ -21,9 +21,9 @@ namespace DataAccess.Repositorio
         {
             return await _contexto.Sprints.Where(u => u.Id == sprintId).Where(u => u.Ativo).FirstOrDefaultAsync();
         }
-        public async Task<Sprints> ObterPorNomeAsync(string SpritnNome)
+        public async Task<List<Sprints>> ObterPorNomeAsync(string SpritnNome)
         {
-            return await _contexto.Sprints.Where(u => u.Nome == SpritnNome).Where(u => u.Ativo).FirstOrDefaultAsync();
+            return await _contexto.Sprints.Where(u => u.Nome == SpritnNome).Where(u => u.Ativo).ToListAsync();
         }
         public async Task AtualizarAsync(Sprints sprint)
         {

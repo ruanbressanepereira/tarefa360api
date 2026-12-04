@@ -26,6 +26,9 @@ namespace Projeto360.Aplicacao
                 throw new Exception("Nome da Sprint não pode ser vazio!");
             }
 
+            sprint.DataInicio = sprint.DataInicio.Date;
+            sprint.DataFim = sprint.DataInicio.AddDays(14);
+
             return await _sprintsRepositorio.SalvarAsync(sprint);
         }
         public async Task AtualizarAsync(Sprints sprint)
@@ -52,7 +55,7 @@ namespace Projeto360.Aplicacao
 
             return sprintDominio;
         }
-        public async Task<Sprints> ObterPorNomeAsync(string SprintNome)
+        public async Task<List<Sprints>> ObterPorNomeAsync(string SprintNome)
         {
             var sprintDominio = await _sprintsRepositorio.ObterPorNomeAsync(SprintNome);
 
