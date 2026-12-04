@@ -13,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IHistoriaAplicacao, HistoriaAplicacao>();
 builder.Services.AddScoped<IUsuarioAplicacao, UsuarioAplicacao>();
 builder.Services.AddScoped<ITarefaAplicacao, TarefaAplicacao>();
+builder.Services.AddScoped<ISprintsAplicacao, SprintsAplicacao>();
 builder.Services.AddScoped<IProjetoAplicacao, ProjetoAplicacao>();
 
 
@@ -20,6 +21,7 @@ builder.Services.AddScoped<IProjetoAplicacao, ProjetoAplicacao>();
 builder.Services.AddScoped<IHistoriaRepositorio, HistoriaRepositorio>();
 builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 builder.Services.AddScoped<ITarefaRepositorio, TarefaRepositorio>();
+builder.Services.AddScoped<ISprintsRepositorio, SprintRepositorio>();
 builder.Services.AddScoped<IProjetoRepositorio, ProjetoRepositorio>();
 
 
@@ -42,12 +44,12 @@ builder.Services.AddControllers();
 
 //Adicionar o serviço de banco de dados
 builder.Services.AddDbContext<Projeto360Contexto>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
-
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
 
 app.MapGet("/", () => Results.Redirect("/swagger"));
 
@@ -56,7 +58,7 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
-   
+
 }
 
 // app.UseHttpsRedirection();
