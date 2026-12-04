@@ -49,9 +49,7 @@ namespace DataAccess.Repositorio
 
         public async Task DeletarTarefasPorUsuarioAsync(int usuarioId)
         {
-            var tarefas = await _contexto.Tarefas
-                .Where(t => t.UsuarioID == usuarioId)
-                .ToListAsync();
+            var tarefas = await _contexto.Tarefas.Where(t => t.UsuarioID == usuarioId).ToListAsync();
 
             foreach (var tarefa in tarefas)
             {

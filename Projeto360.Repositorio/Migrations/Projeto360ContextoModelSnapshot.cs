@@ -67,6 +67,36 @@ namespace Projeto360.Repositorio.Migrations
                     b.ToTable("Projetos", (string)null);
                 });
 
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DataFim")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DataInicio")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProjetoId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjetoId");
+
+                    b.ToTable("Sprints", (string)null);
+                });
+
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
                     b.Property<int>("ID")
@@ -131,6 +161,10 @@ namespace Projeto360.Repositorio.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
+                {
+                    b.HasOne("Projeto360.Dominio.Entidades.Projeto", "Projetos")
+                        .WithMany("Sprints")
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Historia", b =>
                 {
                     b.HasOne("Projeto360.Dominio.Entidades.Projeto", "projeto")
@@ -139,6 +173,7 @@ namespace Projeto360.Repositorio.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("Projetos");
                     b.Navigation("projeto");
                 });
 
@@ -155,6 +190,7 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
                 {
+                    b.Navigation("Sprints");
                     b.Navigation("Historias");
                 });
 

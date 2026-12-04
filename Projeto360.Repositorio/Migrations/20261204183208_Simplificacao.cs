@@ -42,11 +42,28 @@ namespace Projeto360.Repositorio.Migrations
                 });
 
             migrationBuilder.CreateTable(
+<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.cs
+                name: "Sprints",
+========
                 name: "Historias",
+>>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.cs
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
+<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.cs
+                    Nome = table.Column<string>(type: "TEXT", maxLength: 150, nullable: false),
+                    DataInicio = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    DataFim = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    Ativo = table.Column<bool>(type: "INTEGER", nullable: false),
+                    ProjetoId = table.Column<int>(type: "INTEGER", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sprints", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Sprints_Projetos_ProjetoId",
+========
                     Nome = table.Column<string>(type: "TEXT", nullable: false),
                     ProjetoId = table.Column<int>(type: "INTEGER", nullable: false),
                     EstadoAtual = table.Column<int>(type: "INTEGER", nullable: false)
@@ -56,6 +73,7 @@ namespace Projeto360.Repositorio.Migrations
                     table.PrimaryKey("PK_Historias", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Historias_Projetos_ProjetoId",
+>>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.cs
                         column: x => x.ProjetoId,
                         principalTable: "Projetos",
                         principalColumn: "Id",
@@ -86,8 +104,13 @@ namespace Projeto360.Repositorio.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.cs
+                name: "IX_Sprints_ProjetoId",
+                table: "Sprints",
+========
                 name: "IX_Historias_ProjetoId",
                 table: "Historias",
+>>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.cs
                 column: "ProjetoId");
 
             migrationBuilder.CreateIndex(
@@ -99,7 +122,11 @@ namespace Projeto360.Repositorio.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.cs
+                name: "Sprints");
+========
                 name: "Historias");
+>>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.cs
 
             migrationBuilder.DropTable(
                 name: "Tarefas");

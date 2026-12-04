@@ -20,9 +20,9 @@ namespace DataAccess.Repositorio
             _contexto.Projetos.Update(projeto);
             await _contexto.SaveChangesAsync();
         }
-        public async Task<Projeto> ObterAsync(int projetoId, bool Ativo)
+        public async Task<Projeto> ObterAsync(int projetoId, bool ativo)
         {
-            return await _contexto.Projetos.Where(u => u.Id == projetoId).Where(u => u.Ativo == Ativo).FirstOrDefaultAsync();
+            return await _contexto.Projetos.Where(u => u.Id == projetoId).Where(u => u.Ativo == ativo).FirstOrDefaultAsync();
         }
         public async Task<IEnumerable<Projeto>> ListarAsync(bool ativo)
         {

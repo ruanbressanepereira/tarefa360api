@@ -8,15 +8,18 @@ namespace Projeto360.Dominio.Entidades
         public bool Ativo { get; set; }
 
         public List<Historia> Historias { get; set; }
+        public List<Sprints> Sprints {get; set;}
 
         public void Deletar()
         {
             Ativo = false;
+            Sprints = new List<Sprints>();
         }
 
         public Projeto()
         {
             Ativo = true;
+
         }
         public void Restaurar()
         {
