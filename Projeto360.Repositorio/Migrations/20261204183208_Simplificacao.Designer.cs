@@ -10,13 +10,64 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Projeto360.Repositorio.Migrations
 {
     [DbContext(typeof(Projeto360Contexto))]
-    [Migration("20261130230605_InicialSqlite2")]
-    partial class InicialSqlite2
+    [Migration("20261204183208_Simplificacao")]
+    partial class Simplificacao
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "6.0.36");
+
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Historia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("Id");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("EstadoAtual");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("Nome");
+
+                    b.Property<int>("ProjetoId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("ProjetoId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjetoId");
+
+                    b.ToTable("Historias", (string)null);
+                });
+
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("Ativo");
+
+                    b.Property<string>("Descricao")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Projetos", (string)null);
+                });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
@@ -73,9 +124,24 @@ namespace Projeto360.Repositorio.Migrations
                         .HasColumnType("TEXT")
                         .HasColumnName("Senha");
 
+                    b.Property<int>("TipoUsuario")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("TipoUsuario");
+
                     b.HasKey("Id");
 
                     b.ToTable("Usuarios", (string)null);
+                });
+
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Historia", b =>
+                {
+                    b.HasOne("Projeto360.Dominio.Entidades.Projeto", "projeto")
+                        .WithMany("Historias")
+                        .HasForeignKey("ProjetoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("projeto");
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
@@ -87,6 +153,11 @@ namespace Projeto360.Repositorio.Migrations
                         .IsRequired();
 
                     b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
+                {
+                    b.Navigation("Historias");
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Usuario", b =>
