@@ -24,6 +24,11 @@ public class HistoriaAplicacao : IHistoriaAplicacao
         return await _historiaRepositorio.ListarAsync(projetoId, true);
     }
 
+    public async Task<IEnumerable<Historia>> ListarTudo(bool ativo)
+    {
+        return await _historiaRepositorio.ListarTudoAsync(ativo);
+    }
+
     public async Task<IEnumerable<Historia>> ListarInativoAsync(int projetoId)
     {
         return await _historiaRepositorio.ListarAsync(projetoId, false);

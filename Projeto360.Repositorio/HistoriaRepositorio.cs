@@ -18,6 +18,11 @@ public class HistoriaRepositorio : BaseRepositorio, IHistoriaRepositorio
         return _contexto.Historias.Where(h => (h.Estado == (EstadoHistoria)5 != ativo) && h.ProjetoId == projetoId);
     }
 
+    public async Task<IEnumerable<Historia>> ListarTudoAsync(bool ativo)
+    {
+        return _contexto.Historias.Where(h => h.Estado == (EstadoHistoria)5 != ativo);
+    }
+
     public async Task<Historia> ObterAsync(int historiaId, bool Ativo)
     {
         return _contexto.Historias.FirstOrDefault(h => h.Id == historiaId && h.Estado == (EstadoHistoria)5 != Ativo);
