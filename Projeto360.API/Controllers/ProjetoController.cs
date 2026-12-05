@@ -1,11 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Projeto360.Dominio.Entidades;
 using Projeto360.API.Models.Request;
-using Projeto360.API.Models.Response;
 using Projeto360.Aplicacao;
-using Projeto360.Dominio.Enumeradores;
 using Projeto360.API.Models.Respose;
-using Microsoft.EntityFrameworkCore;
+
 
 namespace Projeto360.API
 {
@@ -152,7 +150,6 @@ namespace Projeto360.API
         {
             try
             {
-               // var query = _contexto.projetos.AsNoTracking().AsQueryable();
                var query = new List<Projeto> ();
                string nomeLimpo = "";
 
