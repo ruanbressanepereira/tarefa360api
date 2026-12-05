@@ -6,6 +6,7 @@ namespace Projeto360.API.Models.Request
     {
         public string Nome { get; set; }
         public int ProjetoId { get; set; }
+        public string Descricao { get; set; }
         // public int SprintId { get; set; }
         // public int UsuarioId { get; set; }
     }

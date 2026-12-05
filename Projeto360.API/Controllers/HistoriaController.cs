@@ -25,7 +25,7 @@ namespace Projeto360.API
         {
             try
             {
-                Historia historiaParaCriar = new Historia { Nome = historia.Nome, ProjetoId = historia.ProjetoId, Estado = EstadoHistoria.Novo /* , UsuarioId = historia.UsuarioId, SprintId = historia.SprintId */ };
+                Historia historiaParaCriar = new Historia { Nome = historia.Nome, ProjetoId = historia.ProjetoId, Estado = EstadoHistoria.Novo, Descricao = historia.Descricao /* , UsuarioId = historia.UsuarioId, SprintId = historia.SprintId */ };
 
                 historiaParaCriar.Id = await _historiaAplicacao.SalvarAsync(historiaParaCriar);
 
