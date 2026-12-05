@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Projeto360.API.Models.Request;
 using Projeto360.Aplicacao;
 using Projeto360.Dominio.Entidades;
+using Projeto360.Dominio.Enumeradores;
 
 namespace Projeto360.API
 {
@@ -24,7 +25,7 @@ namespace Projeto360.API
         {
             try
             {
-                Historia historiaParaCriar = new Historia { Nome = historia.Nome, ProjetoId = historia.ProjetoId, Estado = historia.Estado /* , UsuarioId = historia.UsuarioId, SprintId = historia.SprintId */ };
+                Historia historiaParaCriar = new Historia { Nome = historia.Nome, ProjetoId = historia.ProjetoId, Estado = EstadoHistoria.Novo /* , UsuarioId = historia.UsuarioId, SprintId = historia.SprintId */ };
 
                 historiaParaCriar.Id = await _historiaAplicacao.SalvarAsync(historiaParaCriar);
 
