@@ -65,30 +65,34 @@ namespace Projeto360.API
             }
         }
 
-        [HttpGet]
-        [Route("ObterPorNome/{nome}")]
-        public async Task<ActionResult> ObterPorNomeAsync([FromRoute] string nome)
+
+        [HttpGet("BuscarPorNome/{nome}")]
+        public async Task<IActionResult> BuscarPorNomeAsync([FromRoute] string nome, CancellationToken ct)
         {
             try
             {
-                var sprintsDominio = await _sprintAplicacao.ObterPorNomeAsync(nome);
+                var query = new List<Sprints>();
+                string nomeLimpo = "";
 
-                var sprintsResposta = sprintsDominio.Select(sprintDominio => new SprintsResponse()
+                if (!string.IsNullOrWhiteSpace(nome))
                 {
-                    Id = sprintDominio.Id,
-                    Nome = sprintDominio.Nome,
-                    ProjetoId = sprintDominio.ProjetoId,
-                    DataInicio = sprintDominio.DataInicio,
-                    DataFim = sprintDominio.DataFim,
-                    Ativo = sprintDominio.Ativo
-                }).ToList();
+                    query.AddRange(await _sprintAplicacao.ListarAsync(true));
+                    nomeLimpo = $"{nome.Trim()}".ToLower();
+                }
 
-                return Ok(sprintsResposta);
+
+                var sprints = query.Where(p => p.Nome.ToLower().Contains(nomeLimpo))
+                    .OrderBy(p => p.Nome)
+                    .Take(50);
+
+                return Ok(sprints);
+
             }
             catch (Exception ex)
             {
                 return BadRequest(ex.Message);
             }
+
         }
 
         [HttpPut]
