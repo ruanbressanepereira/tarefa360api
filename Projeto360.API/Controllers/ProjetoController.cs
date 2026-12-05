@@ -152,18 +152,17 @@ namespace Projeto360.API
         {
             try
             {
-               // var query = _contexto.projetos.AsNoTracking().AsQueryable();
                var query = new List<Projeto> ();
                string nomeLimpo = "";
 
             if (!string.IsNullOrWhiteSpace(nome))
             {
                 query.AddRange(await _projetoAplicacao.ListarProjetoAsync(true));
-                nomeLimpo = $"{nome.Trim()}";
+                nomeLimpo = $"{nome.Trim()}".ToLower();
             }
             
 
-            var projetos = query.Where(p => p.Nome.Contains(nomeLimpo))
+            var projetos = query.Where(p => p.Nome.ToLower().Contains(nomeLimpo))
                 .OrderBy(p => p.Nome)
                 .Take(50);
 
