@@ -77,11 +77,11 @@ namespace Projeto360.API
                 if (!string.IsNullOrWhiteSpace(nome))
                 {
                     query.AddRange(await _sprintAplicacao.ListarAsync(true));
-                    nomeLimpo = $"{nome.Trim()}";
+                    nomeLimpo = $"{nome.Trim()}".ToLower();
                 }
 
 
-                var sprints = query.Where(p => p.Nome.Contains(nomeLimpo))
+                var sprints = query.Where(p => p.Nome.ToLower().Contains(nomeLimpo))
                     .OrderBy(p => p.Nome)
                     .Take(50);
 
