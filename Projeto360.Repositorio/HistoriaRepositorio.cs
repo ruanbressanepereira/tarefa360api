@@ -13,9 +13,14 @@ public class HistoriaRepositorio : BaseRepositorio, IHistoriaRepositorio
         _contexto.SaveChanges();
     }
 
-    public async Task<IEnumerable<Historia>> ListarAsync(bool ativo)
+    public async Task<IEnumerable<Historia>> ListarAsync(int projetoId, bool ativo)
     {
-        return _contexto.Historias.Where(h => (h.Estado == (EstadoHistoria)5) != ativo);
+        return _contexto.Historias.Where(h => (h.Estado == (EstadoHistoria)5 != ativo) && h.ProjetoId == projetoId);
+    }
+
+    public async Task<IEnumerable<Historia>> ListarTudoAsync(bool ativo)
+    {
+        return _contexto.Historias.Where(h => h.Estado == (EstadoHistoria)5 != ativo);
     }
 
     public async Task<Historia> ObterAsync(int historiaId, bool Ativo)
