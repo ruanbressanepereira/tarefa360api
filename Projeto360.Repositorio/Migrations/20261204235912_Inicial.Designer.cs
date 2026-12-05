@@ -10,13 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Projeto360.Repositorio.Migrations
 {
     [DbContext(typeof(Projeto360Contexto))]
-<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.Designer.cs
-    [Migration("20261204010424_Inicial")]
+    [Migration("20261204235912_Inicial")]
     partial class Inicial
-========
-    [Migration("20261204183208_Simplificacao")]
-    partial class Simplificacao
->>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.Designer.cs
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -168,26 +163,26 @@ namespace Projeto360.Repositorio.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
-<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.Designer.cs
-            modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
-                {
-                    b.HasOne("Projeto360.Dominio.Entidades.Projeto", "Projetos")
-                        .WithMany("Sprints")
-========
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Historia", b =>
                 {
                     b.HasOne("Projeto360.Dominio.Entidades.Projeto", "projeto")
                         .WithMany("Historias")
->>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.Designer.cs
                         .HasForeignKey("ProjetoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.Designer.cs
-                    b.Navigation("Projetos");
-========
                     b.Navigation("projeto");
->>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.Designer.cs
+                });
+
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
+                {
+                    b.HasOne("Projeto360.Dominio.Entidades.Projeto", "Projetos")
+                        .WithMany("Sprints")
+                        .HasForeignKey("ProjetoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Projetos");
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
@@ -203,11 +198,9 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
                 {
-<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261204010424_Inicial.Designer.cs
-                    b.Navigation("Sprints");
-========
                     b.Navigation("Historias");
->>>>>>>> 998a4fa1db8ae9b1d1e6e88858a4352dc6c74497:Projeto360.Repositorio/Migrations/20261204183208_Simplificacao.Designer.cs
+
+                    b.Navigation("Sprints");
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Usuario", b =>
