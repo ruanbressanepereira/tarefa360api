@@ -71,7 +71,7 @@ namespace Projeto360.API
         [HttpGet("BuscarPorNome/{nome?}")]
         public async Task<IActionResult> BuscarPorNome([FromRoute] string? nome, CancellationToken ct)
         {
-            var query = _contexto.Projetos.AsNoTracking().AsQueryable();
+            var query = _contexto.Sprints.AsNoTracking().AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(nome))
             {
@@ -79,12 +79,12 @@ namespace Projeto360.API
                 query = query.Where(u => EF.Functions.Like(u.Nome, nomeLimpo));
             }
 
-            var usuarios = await query
+            var sprints = await query
                 .OrderBy(u => u.Nome)
                 .Take(50)
                 .ToListAsync(ct);
 
-            return Ok(usuarios);
+            return Ok(sprints);
         }
 
         [HttpPut]
