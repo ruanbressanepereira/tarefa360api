@@ -3,6 +3,7 @@ using Projeto360.Dominio.Entidades;
 using Projeto360.API.Models.Request;
 using Projeto360.Aplicacao;
 using Projeto360.API.Models.Respose;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace Projeto360.API
@@ -12,10 +13,12 @@ namespace Projeto360.API
     public class ProjetoController : ControllerBase
     {
         private readonly IProjetoAplicacao _projetoAplicacao;
+        private readonly Projeto360Contexto _contexto;
 
-        public ProjetoController(IProjetoAplicacao projetoAplicacao)
+        public ProjetoController(IProjetoAplicacao projetoAplicacao, Projeto360Contexto contexto)
         {
             _projetoAplicacao = projetoAplicacao;
+            _contexto = contexto;
         }
 
         [HttpPost]
@@ -145,34 +148,23 @@ namespace Projeto360.API
             }
         }
 
-        [HttpGet("BuscarPorNome/{nome}")]
-        public async Task<IActionResult> BuscarPorNomeAsync([FromRoute] string nome, CancellationToken ct)
+        [HttpGet("BuscarPorNome/{nome?}")]
+        public async Task<IActionResult> BuscarPorNome([FromRoute] string? nome, CancellationToken ct)
         {
-            try
-            {
-               var query = new List<Projeto> ();
-               string nomeLimpo = "";
+            var query = _contexto.Projetos.AsNoTracking().AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(nome))
             {
-                query.AddRange(await _projetoAplicacao.ListarProjetoAsync(true));
-                nomeLimpo = $"{nome.Trim()}".ToLower();
+                var nomeLimpo = $"%{nome.Trim()}%";
+                query = query.Where(u => EF.Functions.Like(u.Nome, nomeLimpo));
             }
-            
 
-            var projetos = query.Where(p => p.Nome.ToLower().Contains(nomeLimpo))
-                .OrderBy(p => p.Nome)
-                .Take(50);
+            var usuarios = await query
+                .OrderBy(u => u.Nome)
+                .Take(50)
+                .ToListAsync(ct);
 
-            return Ok(projetos);
-
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            
+            return Ok(usuarios);
         }
-
     }
 }
