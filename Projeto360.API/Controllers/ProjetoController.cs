@@ -3,6 +3,7 @@ using Projeto360.Dominio.Entidades;
 using Projeto360.API.Models.Request;
 using Projeto360.Aplicacao;
 using Projeto360.API.Models.Respose;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace Projeto360.API
