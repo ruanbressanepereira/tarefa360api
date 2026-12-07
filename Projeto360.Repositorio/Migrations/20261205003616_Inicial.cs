@@ -95,11 +95,17 @@ namespace Projeto360.Repositorio.Migrations
                     Completa = table.Column<bool>(type: "INTEGER", nullable: false),
                     DataConclusao = table.Column<DateTime>(type: "date", nullable: true),
                     Ativo = table.Column<bool>(type: "INTEGER", nullable: false),
-                    UsuarioID = table.Column<int>(type: "INTEGER", nullable: false)
+                    UsuarioID = table.Column<int>(type: "INTEGER", nullable: false),
+                    HistoriaId = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Tarefas", x => x.ID);
+                    table.ForeignKey(
+                        name: "FK_Tarefas_Historias_HistoriaId",
+                        column: x => x.HistoriaId,
+                        principalTable: "Historias",
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Tarefas_Usuarios_UsuarioID",
                         column: x => x.UsuarioID,
@@ -119,6 +125,11 @@ namespace Projeto360.Repositorio.Migrations
                 column: "ProjetoId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Tarefas_HistoriaId",
+                table: "Tarefas",
+                column: "HistoriaId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Tarefas_UsuarioID",
                 table: "Tarefas",
                 column: "UsuarioID");
@@ -127,19 +138,19 @@ namespace Projeto360.Repositorio.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Historias");
-
-            migrationBuilder.DropTable(
                 name: "Sprints");
 
             migrationBuilder.DropTable(
                 name: "Tarefas");
 
             migrationBuilder.DropTable(
-                name: "Projetos");
+                name: "Historias");
 
             migrationBuilder.DropTable(
                 name: "Usuarios");
+
+            migrationBuilder.DropTable(
+                name: "Projetos");
         }
     }
 }

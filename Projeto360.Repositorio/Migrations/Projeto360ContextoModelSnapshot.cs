@@ -112,6 +112,9 @@ namespace Projeto360.Repositorio.Migrations
                     b.Property<DateTime?>("DataConclusao")
                         .HasColumnType("date");
 
+                    b.Property<int?>("HistoriaId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -120,6 +123,8 @@ namespace Projeto360.Repositorio.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("HistoriaId");
 
                     b.HasIndex("UsuarioID");
 
@@ -185,11 +190,17 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
+                    b.HasOne("Projeto360.Dominio.Entidades.Historia", "Historia")
+                        .WithMany()
+                        .HasForeignKey("HistoriaId");
+
                     b.HasOne("Projeto360.Dominio.Entidades.Usuario", "Usuario")
                         .WithMany("Tarefas")
                         .HasForeignKey("UsuarioID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Historia");
 
                     b.Navigation("Usuario");
                 });
