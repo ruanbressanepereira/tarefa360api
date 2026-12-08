@@ -11,6 +11,7 @@ namespace Projeto360.Dominio.Entidades
 
         public int ProjetoId { get; set; }
         public Projeto Projetos { get; set; }
+        public List<Tarefa> Tarefas {get; set;}
 
         public Sprints()
         {
