@@ -5,7 +5,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Projeto360.Aplicacao;
-using Projeto360.Servicos.Interface;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,7 +25,7 @@ builder.Services.AddScoped<IProjetoRepositorio, ProjetoRepositorio>();
 
 
 //Adicione os serviços
-builder.Services.AddScoped<IJsonPlaceHolder, JsonPlaceHolderServico>();
+
 
 builder.Services.AddCors(options =>
 {

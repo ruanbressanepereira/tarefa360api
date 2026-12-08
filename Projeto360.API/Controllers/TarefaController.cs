@@ -3,6 +3,7 @@ using Projeto360.Aplicacao;
 using Projeto360.API.Models.Tarefas.Response;
 using Projeto360.API.Models.Request;
 using Projeto360.Dominio.Entidades;
+using Microsoft.EntityFrameworkCore;
 
 namespace Projeto360.API
 {
@@ -11,10 +12,12 @@ namespace Projeto360.API
     public class TarefaController : ControllerBase
     {
         private readonly ITarefaAplicacao _tarefaAplicacao;
+        private readonly Projeto360Contexto _contexto;
 
-        public TarefaController(ITarefaAplicacao tarefaAplicacao)
+        public TarefaController(ITarefaAplicacao tarefaAplicacao, Projeto360Contexto contexto)
         {
             _tarefaAplicacao = tarefaAplicacao;
+            _contexto = contexto;
         }
 
         [HttpPost]
@@ -26,7 +29,12 @@ namespace Projeto360.API
                 var tarefaDominio = new Tarefa()
                 {
                     Nome = tarefaCriar.Nome,
-                    UsuarioID = tarefaCriar.UsuarioID
+                    Descricao = tarefaCriar.Descricao,
+                    UsuarioId = tarefaCriar.UsuarioID,
+                    SprintId = tarefaCriar.SprintId,
+                    HistoriaId = tarefaCriar.HistoriaId,
+                    ProjetoId = tarefaCriar.ProjetoId,
+                    Tipo = tarefaCriar.Tipo
                 };
 
                 var tarefaId = await _tarefaAplicacao.CriarTarefaAsync(tarefaDominio);
@@ -49,10 +57,14 @@ namespace Projeto360.API
 
                 var tarefaResposta = new TarefaResponse()
                 {
-                    ID = tarefaDominio.ID,
+                    Id = tarefaDominio.Id,
                     Nome = tarefaDominio.Nome,
                     Completa = tarefaDominio.Completa,
-                    DataConclusao = tarefaDominio.DataConclusao,
+                    Tipo = tarefaDominio.Tipo,
+                    SprintId = tarefaDominio.SprintId,
+                    HistoriaId = tarefaDominio.HistoriaId,
+                    ProjetoId = tarefaDominio.ProjetoId,
+                    UsuarioId = tarefaDominio.UsuarioId
                 };
 
                 return Ok(tarefaResposta);
@@ -65,14 +77,20 @@ namespace Projeto360.API
 
         [HttpPut]
         [Route("Atualizar")]
-        public async Task<ActionResult> AtualizarTarefaAsync([FromBody] TarefaAtualizar tarefa)
+        public async Task<ActionResult> AtualizarTarefaAsync([FromBody] TarefaAtualizar tarefaAtualizar)
         {
             try
             {
                 var tarefaDominio = new Tarefa()
                 {
-                    ID = tarefa.ID,
-                    Nome = tarefa.Nome,
+                    Id = tarefaAtualizar.Id,
+                    Nome = tarefaAtualizar.Nome,
+                    Descricao = tarefaAtualizar.Descricao,
+                    UsuarioId = tarefaAtualizar.UsuarioID,
+                    SprintId = tarefaAtualizar.SprintId,
+                    HistoriaId = tarefaAtualizar.HistoriaId,
+                    ProjetoId = tarefaAtualizar.ProjetoId,
+                    Tipo = tarefaAtualizar.Tipo
                 };
 
                 await _tarefaAplicacao.AtualizarTarefaAsync(tarefaDominio);
@@ -94,7 +112,7 @@ namespace Projeto360.API
             {
                 var tarefaDominio = new Tarefa()
                 {
-                    ID = tarefaId
+                    Id = tarefaId
                 };
 
                 await _tarefaAplicacao.CompletarTarefaAsync(tarefaDominio);
@@ -107,30 +125,15 @@ namespace Projeto360.API
             }
         }
 
-        [HttpDelete]
-        [Route("Deletar/{tarefaId}")]
-        public async Task<ActionResult> DeletarTarefaAsync([FromRoute] int tarefaId)
+        [HttpPut]
+        [Route("Reabrir/{tarefaId}")]
+        public async Task<ActionResult> ReabrirTarefaAsync([FromRoute] int tarefaId)
         {
             try
             {
-                await _tarefaAplicacao.DeletarTarefaAsync(tarefaId);
+                await _tarefaAplicacao.ReabrirTarefaAsync(tarefaId);
 
-                return Ok("Tarefa deletada com sucesso!");
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-        }
-
-        [HttpDelete]
-        [Route("DeletarPorUsuario/{usuarioId}")]
-        public async Task<ActionResult> DeletarTarefasPorUsuarioAsync([FromRoute] int usuarioId)
-        {
-            try
-            {
-                await _tarefaAplicacao.DeletarTarefasPorUsuarioAsync(usuarioId);
-                return Ok();
+                return Ok("Tarefa reaberta com sucesso!");
             }
             catch (Exception ex)
             {
@@ -148,10 +151,14 @@ namespace Projeto360.API
 
                 var tarefas = tarefasDominio.Select(tarefa => new TarefaResponse()
                 {
-                    ID = tarefa.ID,
+                    Id = tarefa.Id,
                     Nome = tarefa.Nome,
                     Completa = tarefa.Completa,
-                    DataConclusao = tarefa.DataConclusao,
+                    Tipo = tarefa.Tipo,
+                    SprintId = tarefa.SprintId,
+                    HistoriaId = tarefa.HistoriaId,
+                    ProjetoId = tarefa.ProjetoId,
+                    UsuarioId = tarefa.UsuarioId
                 }).ToList();
 
                 return Ok(tarefas);
@@ -163,19 +170,23 @@ namespace Projeto360.API
         }
 
         [HttpGet]
-        [Route("ListarPorUsuario/{usuarioId}")]
-        public async Task<ActionResult> ListarTarefasPorUsuarioAsync([FromRoute] int usuarioId)
+        [Route("ListarPorHistoria/{historiaId}")]
+        public async Task<ActionResult> ListarTarefasPorHistoriaAsync([FromRoute] int historiaId)
         {
             try
             {
-                var tarefasDominio = await _tarefaAplicacao.ListarTarefasPorUsuarioAsync(usuarioId);
+                var tarefasDominio = await _tarefaAplicacao.ListarTarefasPorHistoriaAsync(historiaId);
 
                 var tarefas = tarefasDominio.Select(tarefa => new TarefaResponse()
                 {
-                    ID = tarefa.ID,
+                    Id = tarefa.Id,
                     Nome = tarefa.Nome,
                     Completa = tarefa.Completa,
-                    DataConclusao = tarefa.DataConclusao
+                    Tipo = tarefa.Tipo,
+                    SprintId = tarefa.SprintId,
+                    HistoriaId = tarefa.HistoriaId,
+                    ProjetoId = tarefa.ProjetoId,
+                    UsuarioId = tarefa.UsuarioId
                 }).ToList();
 
                 return Ok(tarefas);
@@ -186,11 +197,32 @@ namespace Projeto360.API
             }
         }
 
+        [HttpGet]
+        [Route("ListarPorSprint/{sprintId}")]
+        public async Task<ActionResult> ListarTarefasPorSprintAsync([FromRoute] int sprintId)
+        {
+            try
+            {
+                var tarefasDominio = await _tarefaAplicacao.ListarTarefasPorSprintAsync(sprintId);
 
+                var tarefas = tarefasDominio.Select(tarefa => new TarefaResponse()
+                {
+                    Id = tarefa.Id,
+                    Nome = tarefa.Nome,
+                    Completa = tarefa.Completa,
+                    Tipo = tarefa.Tipo,
+                    SprintId = tarefa.SprintId,
+                    HistoriaId = tarefa.HistoriaId,
+                    ProjetoId = tarefa.ProjetoId,
+                    UsuarioId = tarefa.UsuarioId
+                }).ToList();
 
-
+                return Ok(tarefas);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
-
-
-
 }

@@ -1,9 +1,8 @@
-
-
 using Microsoft.AspNetCore.Mvc;
 using Projeto360.API.Models.Request;
 using Projeto360.Aplicacao;
 using Projeto360.Dominio.Entidades;
+using Microsoft.EntityFrameworkCore;
 
 namespace Projeto360.API
 {
@@ -12,10 +11,12 @@ namespace Projeto360.API
     public class HistoriaController : ControllerBase
     {
         IHistoriaAplicacao _historiaAplicacao;
+        Projeto360Contexto _contexto;
 
-        public HistoriaController(IHistoriaAplicacao historiaAplicacao)
+        public HistoriaController(IHistoriaAplicacao historiaAplicacao, Projeto360Contexto contexto)
         {
             _historiaAplicacao = historiaAplicacao;
+            _contexto = contexto;
         }
 
         [HttpPost]

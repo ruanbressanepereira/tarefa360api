@@ -4,6 +4,7 @@ using Projeto360.API.Models.Request;
 using Projeto360.API.Models.Response;
 using Projeto360.Aplicacao;
 using Projeto360.Dominio.Enumeradores;
+using Microsoft.EntityFrameworkCore;
 
 namespace Projeto360.API
 {
@@ -13,10 +14,12 @@ namespace Projeto360.API
     {
 
         private readonly IUsuarioAplicacao _usuarioAplicacao;
+        private readonly Projeto360Contexto _contexto;
 
-        public UsuarioController(IUsuarioAplicacao usuarioAplicacao)
+        public UsuarioController(IUsuarioAplicacao usuarioAplicacao, Projeto360Contexto contexto)
         {
             _usuarioAplicacao = usuarioAplicacao;
+            _contexto = contexto;
         }
 
         [HttpPost]
@@ -196,7 +199,5 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
-
-
     }
 }
