@@ -16,7 +16,7 @@ public class HistoriaAplicacao : IHistoriaAplicacao
         if (historiaEncontrada == null)
         throw new Exception("Historia não encontrada");
         
-        await _historiaRepositorio.AtualizarAsync(historia);
+        await _historiaRepositorio.AtualizarAsync(historiaEncontrada);
     }
 
     public async Task<IEnumerable<Historia>> ListarAsync(int projetoId)
