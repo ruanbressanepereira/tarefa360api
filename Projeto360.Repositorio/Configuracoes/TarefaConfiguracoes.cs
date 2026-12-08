@@ -8,20 +8,38 @@ namespace Projeto360.Repositorio.Configuracoes
     {
         public void Configure(EntityTypeBuilder<Tarefa> builder)
         {
-            builder.ToTable("Tarefas").HasKey(x => x.ID);
+            builder.ToTable("Tarefas");
 
-            builder.Property(nameof(Tarefa.ID));
-            builder.Property(nameof(Tarefa.Nome)).IsRequired(true);
-            builder.Property(nameof(Tarefa.Completa)).IsRequired(true);
-            builder.Property(nameof(Tarefa.DataConclusao)).HasColumnType("date").IsRequired(false);
-            builder.Property(nameof(Tarefa.Ativo)).IsRequired(true);
+            builder.HasKey(x => x.Id);
+
+            builder.Property(x => x.Id).IsRequired();
+            builder.Property(x => x.Nome).HasMaxLength(100).IsRequired();
+            builder.Property(x => x.Descricao).HasMaxLength(500).IsRequired(false);
+            builder.Property(x => x.Completa).IsRequired();
+            builder.Property(x => x.HistoriaId).IsRequired();
+            builder.Property(x => x.SprintId).IsRequired();
+            builder.Property(x => x.ProjetoId).IsRequired();
+            builder.Property(x => x.UsuarioId).IsRequired();
 
             builder
                 .HasOne(t => t.Usuario)
                 .WithMany(u => u.Tarefas)
-                .HasForeignKey(t => t.UsuarioID);
-
+                .HasForeignKey(t => t.UsuarioId);
             
+            builder
+                .HasOne(t => t.Projeto)
+                .WithMany(p => p.Tarefas)
+                .HasForeignKey(t => t.ProjetoId);
+
+            builder
+                .HasOne(t => t.Sprint)
+                .WithMany(s => s.Tarefas)
+                .HasForeignKey(t => t.SprintId);
+
+            builder
+                .HasOne(t => t.Historia)
+                .WithMany(h => h.Tarefas)
+                .HasForeignKey(t => t.HistoriaId);
         }
     }
 }

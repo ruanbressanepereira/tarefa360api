@@ -14,12 +14,12 @@ namespace DataAccess.Repositorio
             await _contexto.Tarefas.AddAsync(tarefa);
             await _contexto.SaveChangesAsync();
 
-            return tarefa.ID;
+            return tarefa.Id;
         }
 
         public async Task<Tarefa> ObterTarefaAsync(int tarefaId)
         {
-            return await _contexto.Tarefas.FirstOrDefaultAsync(u => u.ID == tarefaId);
+            return await _contexto.Tarefas.FirstOrDefaultAsync(u => u.Id == tarefaId);
         }
 
         public async Task AtualizarTarefaAsync(Tarefa tarefa)
@@ -28,39 +28,19 @@ namespace DataAccess.Repositorio
             await _contexto.SaveChangesAsync();
         }
 
-        public async Task CompletarTarefaAsync(Tarefa tarefa)
-        {
-            tarefa.Completa = true;
-            tarefa.DataConclusao = DateTime.Now;
 
-            _contexto.Tarefas.Update(tarefa);
-            await _contexto.SaveChangesAsync();
+        public async Task<IEnumerable<Tarefa>> ListarTarefaAsync(bool estado)
+        {
+            return await _contexto.Tarefas.Where(u => u.Completa != estado).ToListAsync();
         }
 
-        public async Task<IEnumerable<Tarefa>> ListarTarefaAsync(bool ativos)
+        public async Task<IEnumerable<Tarefa>> ListarTarefasPorHistoriaAsync(int historiaId)
         {
-            return await _contexto.Tarefas.Where(u => u.Ativo == ativos).ToListAsync();
+            return await _contexto.Tarefas.Where(t => t.HistoriaId == historiaId).ToListAsync();
         }
-
-        public async Task<IEnumerable<Tarefa>> ListarTarefasPorUsuarioAsync(int usuarioId)
+        public async Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync(int sprintId)
         {
-            return await _contexto.Tarefas.Where(t => t.UsuarioID == usuarioId).ToListAsync();
+            return await _contexto.Tarefas.Where(t => t.SprintId == sprintId).ToListAsync();
         }
-
-        public async Task DeletarTarefasPorUsuarioAsync(int usuarioId)
-        {
-            var tarefas = await _contexto.Tarefas.Where(t => t.UsuarioID == usuarioId).ToListAsync();
-
-            foreach (var tarefa in tarefas)
-            {
-                tarefa.Ativo = false;
-                tarefa.Completa = false;
-                tarefa.DataConclusao = null;
-            }
-
-            await _contexto.SaveChangesAsync();
-        }
-
-
     }
 }
