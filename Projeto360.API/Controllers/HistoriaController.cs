@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Projeto360.API.Models.Request;
 using Projeto360.Aplicacao;
 using Projeto360.Dominio.Entidades;
-using Microsoft.EntityFrameworkCore;
+using Projeto360.Dominio.Enumeradores;
 
 namespace Projeto360.API
 {
@@ -19,13 +19,29 @@ namespace Projeto360.API
             _contexto = contexto;
         }
 
+
+        [HttpGet]
+        [Route("ListarEstados")]
+        public IActionResult ListarEstados()
+        {
+            var EstadosValidos = new[] { new {estado = EstadoHistoria.Novo, nome = Enum.GetName(EstadoHistoria.Novo)} }.ToList();
+            foreach (EstadoHistoria Estado in Enum.GetValues<EstadoHistoria>())
+            {
+                if (Estado != EstadoHistoria.Novo)
+                {
+                    EstadosValidos.Add(new {estado = Estado, nome = Enum.GetName(Estado)});
+                }
+            }
+            return Ok(EstadosValidos);
+        }
+
         [HttpPost]
         [Route("Criar")]
         public async Task<ActionResult> Post([FromBody]HistoriaCriar historia)
         {
             try
             {
-                Historia historiaParaCriar = new Historia { Nome = historia.Nome, ProjetoId = historia.ProjetoId, Estado = historia.Estado /* , UsuarioId = historia.UsuarioId, SprintId = historia.SprintId */ };
+                Historia historiaParaCriar = new Historia { Nome = historia.Nome, ProjetoId = historia.ProjetoId, Estado = EstadoHistoria.Novo, Descricao = historia.Descricao /* , UsuarioId = historia.UsuarioId, SprintId = historia.SprintId */ };
 
                 historiaParaCriar.Id = await _historiaAplicacao.SalvarAsync(historiaParaCriar);
 
