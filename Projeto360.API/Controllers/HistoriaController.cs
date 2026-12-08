@@ -24,12 +24,12 @@ namespace Projeto360.API
         [Route("ListarEstados")]
         public IActionResult ListarEstados()
         {
-            var EstadosValidos = new[] { new {estado = EstadoHistoria.Novo, nome = Enum.GetName(EstadoHistoria.Aprovado)} };
+            var EstadosValidos = new[] { new {estado = EstadoHistoria.Novo, nome = Enum.GetName(EstadoHistoria.Novo)} }.ToList();
             foreach (EstadoHistoria Estado in Enum.GetValues<EstadoHistoria>())
             {
                 if (Estado != EstadoHistoria.Novo)
                 {
-                    EstadosValidos.Append(new {estado = Estado, nome = Enum.GetName(Estado)});
+                    EstadosValidos.Add(new {estado = Estado, nome = Enum.GetName(Estado)});
                 }
             }
             return Ok(EstadosValidos);
