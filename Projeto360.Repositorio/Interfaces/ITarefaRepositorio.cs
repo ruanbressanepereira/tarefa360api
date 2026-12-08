@@ -5,10 +5,9 @@ public interface ITarefaRepositorio
     Task<int> SalvarTarefaAsync(Tarefa tarefa);
     Task<Tarefa> ObterTarefaAsync(int tarefaId);
     Task AtualizarTarefaAsync(Tarefa tarefa);
-    Task CompletarTarefaAsync(Tarefa tarefa);
-    Task DeletarTarefasPorUsuarioAsync(int usuarioId);
     Task<IEnumerable<Tarefa>> ListarTarefaAsync(bool ativos);
-    Task<IEnumerable<Tarefa>> ListarTarefasPorUsuarioAsync(int usuarioId);
+    Task<IEnumerable<Tarefa>> ListarTarefasPorHistoriaAsync(int historiaId);
+    Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync(int sprintId);
     
 
 }

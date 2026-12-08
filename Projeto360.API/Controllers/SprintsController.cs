@@ -3,7 +3,7 @@ using Projeto360.Dominio.Entidades;
 using Projeto360.API.Models.Request;
 using Projeto360.API.Models.Response;
 using Projeto360.Aplicacao;
-using System.Linq;
+using Microsoft.EntityFrameworkCore;
 
 namespace Projeto360.API
 {
@@ -12,9 +12,11 @@ namespace Projeto360.API
     public class SprintsController : ControllerBase
     {
         private readonly ISprintsAplicacao _sprintAplicacao;
-        public SprintsController(ISprintsAplicacao sprintAplicacao)
+        private readonly Projeto360Contexto _contexto;
+        public SprintsController(ISprintsAplicacao sprintAplicacao, Projeto360Contexto contexto)
         {
             _sprintAplicacao = sprintAplicacao;
+            _contexto = contexto;
         }
 
         [HttpPost]
@@ -64,37 +66,6 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
-
-
-        [HttpGet("BuscarPorNome/{nome}")]
-        public async Task<IActionResult> BuscarPorNomeAsync([FromRoute] string nome, CancellationToken ct)
-        {
-            try
-            {
-                var query = new List<Sprints>();
-                string nomeLimpo = "";
-
-                if (!string.IsNullOrWhiteSpace(nome))
-                {
-                    query.AddRange(await _sprintAplicacao.ListarAsync(true));
-                    nomeLimpo = $"{nome.Trim()}".ToLower();
-                }
-
-
-                var sprints = query.Where(p => p.Nome.ToLower().Contains(nomeLimpo))
-                    .OrderBy(p => p.Nome)
-                    .Take(50);
-
-                return Ok(sprints);
-
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-
-        }
-
         [HttpPut]
         [Route("Atualizar")]
         public async Task<ActionResult> AtualizarAsync([FromBody] SprintsAtualizar sprint)

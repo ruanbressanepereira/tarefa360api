@@ -147,24 +147,5 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
-
-        [HttpGet("BuscarPorNome/{nome?}")]
-        public async Task<IActionResult> BuscarPorNome([FromRoute] string? nome, CancellationToken ct)
-        {
-            var query = _contexto.Projetos.AsNoTracking().AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(nome))
-            {
-                var nomeLimpo = $"%{nome.Trim()}%";
-                query = query.Where(u => EF.Functions.Like(u.Nome, nomeLimpo));
-            }
-
-            var usuarios = await query
-                .OrderBy(u => u.Nome)
-                .Take(50)
-                .ToListAsync(ct);
-
-            return Ok(usuarios);
-        }
     }
 }

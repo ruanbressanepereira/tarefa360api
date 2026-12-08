@@ -1,5 +1,4 @@
 using Projeto360.Dominio.Entidades;
-using Projeto360.Servicos.Interface;
 
 namespace Projeto360.Aplicacao
 {
@@ -19,9 +18,6 @@ namespace Projeto360.Aplicacao
             }
 
             ValidarInformaçõesTarefa(tarefa);
-
-            tarefa.Ativo = true;
-
             return await _tarefaRepositorio.SalvarTarefaAsync(tarefa);
 
         }
@@ -40,7 +36,7 @@ namespace Projeto360.Aplicacao
 
         public async Task AtualizarTarefaAsync(Tarefa tarefa)
         {
-            var tarefaDominio = await _tarefaRepositorio.ObterTarefaAsync(tarefa.ID);
+            var tarefaDominio = await _tarefaRepositorio.ObterTarefaAsync(tarefa.Id);
 
             if (tarefaDominio == null)
             {
@@ -50,8 +46,12 @@ namespace Projeto360.Aplicacao
             ValidarInformaçõesTarefa(tarefa);
 
             tarefaDominio.Nome = tarefa.Nome;
-            tarefaDominio.Completa = tarefa.Completa;
-            tarefaDominio.DataConclusao = tarefa.DataConclusao;
+            tarefaDominio.Descricao = tarefa.Descricao;
+            tarefaDominio.HistoriaId= tarefa.HistoriaId;
+            tarefaDominio.SprintId= tarefa.SprintId;
+            tarefaDominio.UsuarioId= tarefa.UsuarioId;
+            tarefaDominio.ProjetoId= tarefa.ProjetoId;
+            tarefaDominio.Tipo = tarefa.Tipo;
 
             await _tarefaRepositorio.AtualizarTarefaAsync(tarefaDominio);
 
@@ -59,20 +59,19 @@ namespace Projeto360.Aplicacao
 
         public async Task CompletarTarefaAsync(Tarefa tarefa)
         {
-            var tarefaDominio = await _tarefaRepositorio.ObterTarefaAsync(tarefa.ID);
+            var tarefaDominio = await _tarefaRepositorio.ObterTarefaAsync(tarefa.Id);
 
             if (tarefaDominio == null)
             {
                 throw new Exception("Tarefa não encontrada!");
             }
 
-            tarefaDominio.Completa = true;
-            tarefaDominio.DataConclusao = DateTime.Now;
+            tarefaDominio.ConcluirTarefa();
 
             await _tarefaRepositorio.AtualizarTarefaAsync(tarefaDominio);
         }
 
-        public async Task DeletarTarefaAsync(int tarefaId)
+        public async Task ReabrirTarefaAsync(int tarefaId)
         {
             var tarefaDominio = await _tarefaRepositorio.ObterTarefaAsync(tarefaId);
 
@@ -81,26 +80,23 @@ namespace Projeto360.Aplicacao
                 throw new Exception("Tarefa não encontrada!");
             }
 
-            tarefaDominio.Ativo = false;
-            tarefaDominio.Completa = false;
-            tarefaDominio.DataConclusao = null;
+            tarefaDominio.ReabrirTarefa();
 
             await _tarefaRepositorio.AtualizarTarefaAsync(tarefaDominio);
         }
 
-        public async Task<IEnumerable<Tarefa>> ListarTarefasAsync(bool ativos)
+        public async Task<IEnumerable<Tarefa>> ListarTarefasAsync(bool estado)
         {
-            return await _tarefaRepositorio.ListarTarefaAsync(ativos);
+            return await _tarefaRepositorio.ListarTarefaAsync(estado);
         }
 
-        public async Task<IEnumerable<Tarefa>> ListarTarefasPorUsuarioAsync(int usuarioId)
+        public async Task<IEnumerable<Tarefa>> ListarTarefasPorHistoriaAsync(int historiaId)
         {
-            return await _tarefaRepositorio.ListarTarefasPorUsuarioAsync(usuarioId);
+            return await _tarefaRepositorio.ListarTarefasPorHistoriaAsync(historiaId);
         }
-
-        public async Task DeletarTarefasPorUsuarioAsync(int usuarioId)
+        public async Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync (int sprintId)
         {
-            await _tarefaRepositorio.DeletarTarefasPorUsuarioAsync(usuarioId);
+            return await _tarefaRepositorio.ListarTarefasPorSprintAsync(sprintId);
         }
 
         #region Util
@@ -109,6 +105,22 @@ namespace Projeto360.Aplicacao
             if (string.IsNullOrWhiteSpace(tarefa.Nome))
             {
                 throw new Exception("Nome da tarefa não pode ser vazia.");
+            }
+            if (tarefa.UsuarioId <= 0)
+            {
+                throw new Exception("Usuario não pode ser nulo");
+            }
+            if (tarefa.SprintId <= 0)
+            {
+                throw new Exception("Sprint não pode ser nulo");
+            }
+            if (tarefa.HistoriaId <= 0)
+            {
+                throw new Exception("Historia não pode ser nulo");
+            }
+            if (tarefa.ProjetoId <= 0)
+            {
+                throw new Exception("Projeto não pode ser nulo");
             }
         }
 
