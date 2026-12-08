@@ -39,7 +39,7 @@ namespace Projeto360.API
 
                 var tarefaId = await _tarefaAplicacao.CriarTarefaAsync(tarefaDominio);
 
-                return Ok("Tarefa criada com sucesso! ID da tarefa: " + tarefaId);
+                return Ok(tarefaId);
             }
             catch (Exception ex)
             {
