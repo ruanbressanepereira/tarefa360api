@@ -147,6 +147,7 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
+<<<<<<< HEAD
 
         [HttpGet("BuscarPorNome/{nome?}")]
         public async Task<IActionResult> BuscarPorNome([FromRoute] string nome, CancellationToken ct)
@@ -166,5 +167,7 @@ namespace Projeto360.API
 
             return Ok(usuarios);
         }
+=======
+>>>>>>> 35627a725f5083f8644f45632d135ea0d2ea4691
     }
 }
