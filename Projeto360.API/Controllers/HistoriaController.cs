@@ -19,6 +19,22 @@ namespace Projeto360.API
             _historiaAplicacao = historiaAplicacao;
         }
 
+
+        [HttpGet]
+        [Route("ListarEstados")]
+        public IActionResult ListarEstados()
+        {
+            var EstadosValidos = new[] { new {estado = EstadoHistoria.Novo, nome = Enum.GetName(EstadoHistoria.Aprovado)} };
+            foreach (EstadoHistoria Estado in Enum.GetValues<EstadoHistoria>())
+            {
+                if (Estado != EstadoHistoria.Novo)
+                {
+                    EstadosValidos.Append(new {estado = Estado, nome = Enum.GetName(Estado)});
+                }
+            }
+            return Ok(EstadosValidos);
+        }
+
         [HttpPost]
         [Route("Criar")]
         public async Task<ActionResult> Post([FromBody]HistoriaCriar historia)
