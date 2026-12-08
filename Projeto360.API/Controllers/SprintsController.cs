@@ -69,7 +69,7 @@ namespace Projeto360.API
 
 
         [HttpGet("BuscarPorNome/{nome?}")]
-        public async Task<IActionResult> BuscarPorNome([FromRoute] string? nome, CancellationToken ct)
+        public async Task<IActionResult> BuscarPorNome([FromRoute] string nome, CancellationToken ct)
         {
             var query = _contexto.Sprints.AsNoTracking().AsQueryable();
 
