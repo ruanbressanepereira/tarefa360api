@@ -12,6 +12,7 @@ namespace Projeto360.Repositorio.Configuracoes
 
             builder.Property(h => h.Id).HasColumnName("Id").IsRequired();
             builder.Property(h => h.Nome).HasColumnName("Nome").IsRequired();
+            builder.Property(h => h.Descricao).HasColumnName("Descricao").IsRequired();
             builder.Property(h => h.Estado).HasColumnName("EstadoAtual").IsRequired();
             builder.Property(h => h.ProjetoId).HasColumnName("ProjetoId").IsRequired();
 

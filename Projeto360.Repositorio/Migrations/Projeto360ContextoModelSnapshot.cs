@@ -23,6 +23,11 @@ namespace Projeto360.Repositorio.Migrations
                         .HasColumnType("INTEGER")
                         .HasColumnName("Id");
 
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("Descricao");
+
                     b.Property<int>("Estado")
                         .HasColumnType("INTEGER")
                         .HasColumnName("EstadoAtual");
