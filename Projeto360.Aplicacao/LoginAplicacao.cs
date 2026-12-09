@@ -4,8 +4,7 @@ namespace Projeto360.Aplicacao
 {
     public class LoginAplicacao : ILoginAplicacao
     {
-        private IUsuarioAplicacao usuarioAplicacao;
-        public async Task<Usuario> ValidarLogin(string email, string senha)
+        public async Task<Usuario> ValidarLogin(string email, string senha, IUsuarioAplicacao usuarioAplicacao)
         {
             Usuario usuarioEncontrado = await usuarioAplicacao.ObterPorEmailAsync(email);
             if (usuarioEncontrado == null || usuarioEncontrado.Senha != senha)
