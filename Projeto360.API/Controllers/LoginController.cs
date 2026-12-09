@@ -13,11 +13,13 @@ namespace Projeto360.API
     {
         private readonly ILoginAplicacao _loginAplicacao;
         private readonly Projeto360Contexto _contexto;
+        private readonly IUsuarioAplicacao _usuarioAplicacao;
 
-        public LoginController(ILoginAplicacao loginAplicacao, Projeto360Contexto contexto)
+        public LoginController(ILoginAplicacao loginAplicacao, Projeto360Contexto contexto, IUsuarioAplicacao usuarioAplicacao)
         {
             _loginAplicacao = loginAplicacao;
             _contexto = contexto;
+            _usuarioAplicacao = usuarioAplicacao;
         }
 
         [HttpPost]
@@ -25,7 +27,7 @@ namespace Projeto360.API
         {
             try
             {
-                Usuario usuario = await _loginAplicacao.ValidarLogin(login.Email, login.Senha);
+                Usuario usuario = await _loginAplicacao.ValidarLogin(login.Email, login.Senha, _usuarioAplicacao);
 
                 LoginResponse loginResponse = new LoginResponse
                 {
