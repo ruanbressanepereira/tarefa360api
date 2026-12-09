@@ -49,6 +49,7 @@ namespace Projeto360.Repositorio.Migrations
                         .Annotation("Sqlite:Autoincrement", true),
                     Nome = table.Column<string>(type: "TEXT", nullable: false),
                     ProjetoId = table.Column<int>(type: "INTEGER", nullable: false),
+                    Descricao = table.Column<string>(type: "TEXT", nullable: false),
                     EstadoAtual = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>

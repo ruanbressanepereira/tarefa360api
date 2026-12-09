@@ -10,7 +10,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Projeto360.Repositorio.Migrations
 {
     [DbContext(typeof(Projeto360Contexto))]
+<<<<<<<< HEAD:Projeto360.Repositorio/Migrations/20261208005115_Inicial.Designer.cs
     [Migration("20261208005115_Inicial")]
+========
+    [Migration("20261208233713_Inicial")]
+>>>>>>>> d7dbed47336492976e0db95652519ca1a0ec936b:Projeto360.Repositorio/Migrations/20261208233713_Inicial.Designer.cs
     partial class Inicial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +28,11 @@ namespace Projeto360.Repositorio.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER")
                         .HasColumnName("Id");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("Descricao");
 
                     b.Property<int>("Estado")
                         .HasColumnType("INTEGER")
