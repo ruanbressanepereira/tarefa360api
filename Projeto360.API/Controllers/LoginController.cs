@@ -27,11 +27,13 @@ namespace Projeto360.API
             {
                 Usuario usuario = await _loginAplicacao.ValidarLogin(login.Email, login.Senha);
 
-                LoginResponse loginResponse = new LoginResponse();
-                loginResponse.Id = usuario.Id;
-                loginResponse.Email = usuario.Email;
-                loginResponse.Nome = usuario.Nome;
-                loginResponse.TipoUsuario = usuario.TipoUsuario;
+                LoginResponse loginResponse = new LoginResponse
+                {
+                    Id = usuario.Id,
+                    Email = usuario.Email,
+                    Nome = usuario.Nome,
+                    TipoUsuario = usuario.TipoUsuario
+                };
 
                 return Ok(loginResponse);
             }
