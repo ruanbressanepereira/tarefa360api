@@ -30,7 +30,7 @@ namespace Projeto360.API
                 {
                     Nome = tarefaCriar.Nome,
                     Descricao = tarefaCriar.Descricao,
-                    UsuarioId = tarefaCriar.UsuarioID,
+                    UsuarioId = tarefaCriar.UsuarioId,
                     SprintId = tarefaCriar.SprintId,
                     HistoriaId = tarefaCriar.HistoriaId,
                     ProjetoId = tarefaCriar.ProjetoId,
@@ -60,6 +60,7 @@ namespace Projeto360.API
                     Id = tarefaDominio.Id,
                     Nome = tarefaDominio.Nome,
                     Completa = tarefaDominio.Completa,
+                    Ativo = tarefaDominio.Ativo,
                     Tipo = tarefaDominio.Tipo,
                     SprintId = tarefaDominio.SprintId,
                     HistoriaId = tarefaDominio.HistoriaId,
@@ -125,6 +126,22 @@ namespace Projeto360.API
             }
         }
 
+        [HttpDelete]
+        [Route("Deletar/{tarefaId}")]
+        public async Task<ActionResult> DeletarTarefaAsync([FromRoute] int tarefaId)
+        {
+            try
+            {
+                await _tarefaAplicacao.DeletarTarefaAsync(tarefaId);
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
         [HttpPut]
         [Route("Reabrir/{tarefaId}")]
         public async Task<ActionResult> ReabrirTarefaAsync([FromRoute] int tarefaId)
@@ -153,12 +170,15 @@ namespace Projeto360.API
                 {
                     Id = tarefa.Id,
                     Nome = tarefa.Nome,
+                    Descricao = tarefa.Descricao,
                     Completa = tarefa.Completa,
+                    Ativo = tarefa.Ativo,
                     Tipo = tarefa.Tipo,
                     SprintId = tarefa.SprintId,
                     HistoriaId = tarefa.HistoriaId,
                     ProjetoId = tarefa.ProjetoId,
-                    UsuarioId = tarefa.UsuarioId
+                    UsuarioId = tarefa.UsuarioId,
+                    UsuarioEmail = tarefa.Usuario.Email
                 }).ToList();
 
                 return Ok(tarefas);
@@ -181,12 +201,15 @@ namespace Projeto360.API
                 {
                     Id = tarefa.Id,
                     Nome = tarefa.Nome,
+                    Descricao = tarefa.Descricao,
                     Completa = tarefa.Completa,
+                    Ativo = tarefa.Ativo,
                     Tipo = tarefa.Tipo,
                     SprintId = tarefa.SprintId,
                     HistoriaId = tarefa.HistoriaId,
                     ProjetoId = tarefa.ProjetoId,
-                    UsuarioId = tarefa.UsuarioId
+                    UsuarioId = tarefa.UsuarioId,
+                    UsuarioEmail = tarefa.Usuario.Email
                 }).ToList();
 
                 return Ok(tarefas);
@@ -209,7 +232,9 @@ namespace Projeto360.API
                 {
                     Id = tarefa.Id,
                     Nome = tarefa.Nome,
+                    Descricao = tarefa.Descricao,
                     Completa = tarefa.Completa,
+                    Ativo = tarefa.Ativo,
                     Tipo = tarefa.Tipo,
                     SprintId = tarefa.SprintId,
                     HistoriaId = tarefa.HistoriaId,
