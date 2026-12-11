@@ -8,6 +8,7 @@ public interface ITarefaRepositorio
     Task<IEnumerable<Tarefa>> ListarTarefaAsync(bool ativos);
     Task<IEnumerable<Tarefa>> ListarTarefasPorHistoriaAsync(int historiaId);
     Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync(int sprintId);
+    Task<int> DeletarAsync(int tarefaId);
     
 
 }

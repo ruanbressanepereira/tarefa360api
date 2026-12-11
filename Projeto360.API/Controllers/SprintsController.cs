@@ -142,7 +142,8 @@ namespace Projeto360.API
                     Nome = sprint.Nome,
                     DataInicio = sprint.DataInicio,
                     DataFim = sprint.DataFim,
-                    Ativo = sprint.Ativo
+                    Ativo = sprint.Ativo,
+                    ProjetoId = sprint.ProjetoId
                 }).ToList();
 
                 return Ok(sprints);

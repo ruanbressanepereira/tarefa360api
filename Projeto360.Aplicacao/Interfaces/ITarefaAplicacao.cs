@@ -13,5 +13,6 @@ namespace Projeto360.Aplicacao
         Task<IEnumerable<Tarefa>> ListarTarefasAsync(bool ativos);
         Task<IEnumerable<Tarefa>> ListarTarefasPorHistoriaAsync(int historiaId);
         Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync(int sprintId);
+        Task<int> DeletarTarefaAsync (int tarefaId);
     }
 }

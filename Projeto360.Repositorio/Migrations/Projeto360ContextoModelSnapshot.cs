@@ -104,33 +104,11 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
-<<<<<<< HEAD
-                    b.Property<int>("ID")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("Ativo")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("Completa")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime?>("DataConclusao")
-                        .HasColumnType("date");
-
-                    b.Property<string>("Nome")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("UsuarioID")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("ID");
-
-                    b.HasIndex("UsuarioID");
-=======
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("Completa")
@@ -169,7 +147,6 @@ namespace Projeto360.Repositorio.Migrations
                     b.HasIndex("SprintId");
 
                     b.HasIndex("UsuarioId");
->>>>>>> 35627a725f5083f8644f45632d135ea0d2ea4691
 
                     b.ToTable("Tarefas", (string)null);
                 });
@@ -233,17 +210,6 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Tarefa", b =>
                 {
-<<<<<<< HEAD
-                    b.HasOne("Projeto360.Dominio.Entidades.Usuario", "Usuario")
-                        .WithMany("Tarefas")
-                        .HasForeignKey("UsuarioID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Usuario");
-                });
-
-=======
                     b.HasOne("Projeto360.Dominio.Entidades.Historia", "Historia")
                         .WithMany("Tarefas")
                         .HasForeignKey("HistoriaId")
@@ -282,14 +248,11 @@ namespace Projeto360.Repositorio.Migrations
                     b.Navigation("Tarefas");
                 });
 
->>>>>>> 35627a725f5083f8644f45632d135ea0d2ea4691
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
                 {
                     b.Navigation("Historias");
 
                     b.Navigation("Sprints");
-<<<<<<< HEAD
-=======
 
                     b.Navigation("Tarefas");
                 });
@@ -297,7 +260,6 @@ namespace Projeto360.Repositorio.Migrations
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
                 {
                     b.Navigation("Tarefas");
->>>>>>> 35627a725f5083f8644f45632d135ea0d2ea4691
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Usuario", b =>

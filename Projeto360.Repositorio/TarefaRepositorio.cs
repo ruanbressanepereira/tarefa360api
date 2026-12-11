@@ -31,16 +31,24 @@ namespace DataAccess.Repositorio
 
         public async Task<IEnumerable<Tarefa>> ListarTarefaAsync(bool estado)
         {
-            return await _contexto.Tarefas.Where(u => u.Completa != estado).ToListAsync();
+            return await _contexto.Tarefas.Where(u => u.Ativo == estado).Include(t => t.Usuario).ToListAsync();
         }
 
         public async Task<IEnumerable<Tarefa>> ListarTarefasPorHistoriaAsync(int historiaId)
         {
-            return await _contexto.Tarefas.Where(t => t.HistoriaId == historiaId).ToListAsync();
+            return await _contexto.Tarefas.Where(t => t.HistoriaId == historiaId && t.Ativo == true).Include(t => t.Usuario).ToListAsync();
         }
         public async Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync(int sprintId)
         {
-            return await _contexto.Tarefas.Where(t => t.SprintId == sprintId).ToListAsync();
+            return await _contexto.Tarefas.Where(t => t.SprintId == sprintId && t.Ativo == true).Include(t => t.Usuario).ToListAsync();
+        }
+        public async Task<int> DeletarAsync(int tarefaId)
+        {
+            Tarefa tarefa = _contexto.Tarefas.First(t => t.Id == tarefaId);
+            tarefa.Deletar();
+            _contexto.Tarefas.Update(tarefa);
+            _contexto.SaveChanges();
+            return tarefaId;
         }
     }
 }

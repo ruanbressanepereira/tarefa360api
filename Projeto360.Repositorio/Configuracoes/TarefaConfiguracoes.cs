@@ -20,6 +20,7 @@ namespace Projeto360.Repositorio.Configuracoes
             builder.Property(x => x.SprintId).IsRequired();
             builder.Property(x => x.ProjetoId).IsRequired();
             builder.Property(x => x.UsuarioId).IsRequired();
+            builder.Property(x => x.Ativo).IsRequired();
 
             builder
                 .HasOne(t => t.Usuario)

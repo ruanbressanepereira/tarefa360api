@@ -3,7 +3,8 @@ using Projeto360.Aplicacao;
 using Projeto360.API.Models.Tarefas.Response;
 using Projeto360.API.Models.Request;
 using Projeto360.Dominio.Entidades;
-using Microsoft.EntityFrameworkCore;
+using Projeto360.API.Models.Response;
+using Projeto360.Dominio.Enumeradores;
 
 namespace Projeto360.API
 {
@@ -243,6 +244,28 @@ namespace Projeto360.API
                 }).ToList();
 
                 return Ok(tarefas);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        [HttpGet]
+        [Route("ListarTiposTarefa")]
+        public ActionResult ListarTiposTarefaAsync()
+        {
+            try
+            {
+                List<TiposTarefaResponse> ListaTipos = new List<TiposTarefaResponse>();
+
+                var valores = Enum.GetValues(typeof(TipoTarefa)).Cast<int>().ToArray();
+
+                foreach (TipoTarefa lista in valores)
+                {
+                    ListaTipos.Add(new TiposTarefaResponse { Id = (int)lista, Nome = lista.ToString() });
+                }
+
+                return Ok(ListaTipos);
             }
             catch (Exception ex)
             {

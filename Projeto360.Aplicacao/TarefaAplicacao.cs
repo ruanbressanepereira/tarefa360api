@@ -98,6 +98,7 @@ namespace Projeto360.Aplicacao
         {
             return await _tarefaRepositorio.ListarTarefasPorSprintAsync(sprintId);
         }
+        
 
         #region Util
         private static void ValidarInformaçõesTarefa(Tarefa tarefa)
@@ -121,6 +122,18 @@ namespace Projeto360.Aplicacao
             if (tarefa.ProjetoId <= 0)
             {
                 throw new Exception("Projeto não pode ser nulo");
+            }
+        }
+
+        public async Task<int> DeletarTarefaAsync(int tarefaId)
+        {
+            try
+            {
+                return await _tarefaRepositorio.DeletarAsync(tarefaId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Tarefa não encontrada");
             }
         }
 
