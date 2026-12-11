@@ -9,6 +9,7 @@ using Projeto360.Aplicacao;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddScoped<ILoginAplicacao, LoginAplicacao>();
 builder.Services.AddScoped<IHistoriaAplicacao, HistoriaAplicacao>();
 builder.Services.AddScoped<IUsuarioAplicacao, UsuarioAplicacao>();
 builder.Services.AddScoped<ITarefaAplicacao, TarefaAplicacao>();
@@ -48,9 +49,6 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
-
-
-app.MapGet("/", () => Results.Redirect("/swagger"));
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
