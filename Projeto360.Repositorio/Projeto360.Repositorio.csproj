@@ -21,7 +21,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
-
+  
   <ItemGroup>
     <ProjectReference Include="..\Projeto360.Dominio\Projeto360.Dominio.csproj" />
   </ItemGroup>
