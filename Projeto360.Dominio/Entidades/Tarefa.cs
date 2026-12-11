@@ -17,10 +17,12 @@ namespace Projeto360.Dominio.Entidades
         public Sprints Sprint {get; set;}
         public int SprintId {get; set;}
         public TipoTarefa Tipo {get; set;}
+        public bool Ativo {get; set;}
 
         public Tarefa()
         {
             Completa = false;
+            Ativo = true;
         }
         public void ConcluirTarefa()
         {
@@ -29,6 +31,10 @@ namespace Projeto360.Dominio.Entidades
         public void ReabrirTarefa()
         {
             Completa = false;
+        }
+        public void Deletar()
+        {
+            Ativo = false;
         }
     }
 }
