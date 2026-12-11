@@ -34,7 +34,7 @@ namespace Projeto360.Aplicacao
             return tarefaDominio;
         }
 
-        public async Task AtualizarTarefaAsync(Tarefa tarefa)
+        public async Task<int> AtualizarTarefaAsync(Tarefa tarefa)
         {
             var tarefaDominio = await _tarefaRepositorio.ObterTarefaAsync(tarefa.Id);
 
@@ -47,14 +47,13 @@ namespace Projeto360.Aplicacao
 
             tarefaDominio.Nome = tarefa.Nome;
             tarefaDominio.Descricao = tarefa.Descricao;
-            tarefaDominio.HistoriaId= tarefa.HistoriaId;
-            tarefaDominio.SprintId= tarefa.SprintId;
-            tarefaDominio.UsuarioId= tarefa.UsuarioId;
-            tarefaDominio.ProjetoId= tarefa.ProjetoId;
+            tarefaDominio.HistoriaId = tarefa.HistoriaId;
+            tarefaDominio.SprintId = tarefa.SprintId;
+            tarefaDominio.UsuarioId = tarefa.UsuarioId;
+            tarefaDominio.ProjetoId = tarefa.ProjetoId;
             tarefaDominio.Tipo = tarefa.Tipo;
 
-            await _tarefaRepositorio.AtualizarTarefaAsync(tarefaDominio);
-
+            return await _tarefaRepositorio.AtualizarTarefaAsync(tarefaDominio);
         }
 
         public async Task CompletarTarefaAsync(Tarefa tarefa)
@@ -94,11 +93,11 @@ namespace Projeto360.Aplicacao
         {
             return await _tarefaRepositorio.ListarTarefasPorHistoriaAsync(historiaId);
         }
-        public async Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync (int sprintId)
+        public async Task<IEnumerable<Tarefa>> ListarTarefasPorSprintAsync(int sprintId)
         {
             return await _tarefaRepositorio.ListarTarefasPorSprintAsync(sprintId);
         }
-        
+
 
         #region Util
         private static void ValidarInformaçõesTarefa(Tarefa tarefa)

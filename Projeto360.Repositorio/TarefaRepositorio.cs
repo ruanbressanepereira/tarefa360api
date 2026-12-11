@@ -22,10 +22,11 @@ namespace DataAccess.Repositorio
             return await _contexto.Tarefas.FirstOrDefaultAsync(u => u.Id == tarefaId);
         }
 
-        public async Task AtualizarTarefaAsync(Tarefa tarefa)
+        public async Task<int> AtualizarTarefaAsync(Tarefa tarefa)
         {
             _contexto.Tarefas.Update(tarefa);
             await _contexto.SaveChangesAsync();
+            return tarefa.Id;
         }
 
 

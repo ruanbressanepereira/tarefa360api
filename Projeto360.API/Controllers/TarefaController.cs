@@ -60,6 +60,7 @@ namespace Projeto360.API
                 {
                     Id = tarefaDominio.Id,
                     Nome = tarefaDominio.Nome,
+                    Descricao = tarefaDominio.Descricao,
                     Completa = tarefaDominio.Completa,
                     Ativo = tarefaDominio.Ativo,
                     Tipo = tarefaDominio.Tipo,
@@ -88,7 +89,7 @@ namespace Projeto360.API
                     Id = tarefaAtualizar.Id,
                     Nome = tarefaAtualizar.Nome,
                     Descricao = tarefaAtualizar.Descricao,
-                    UsuarioId = tarefaAtualizar.UsuarioID,
+                    UsuarioId = tarefaAtualizar.UsuarioId,
                     SprintId = tarefaAtualizar.SprintId,
                     HistoriaId = tarefaAtualizar.HistoriaId,
                     ProjetoId = tarefaAtualizar.ProjetoId,
@@ -97,7 +98,7 @@ namespace Projeto360.API
 
                 await _tarefaAplicacao.AtualizarTarefaAsync(tarefaDominio);
 
-                return Ok("Tarefa atualizada com sucesso!");
+                return Ok(tarefaDominio.Id);
 
             }
             catch (Exception ex)
