@@ -1,5 +1,3 @@
-using System.Drawing;
-
 namespace Projeto360.API.Models.Response
 {
     public class TiposUsuarioResponse
