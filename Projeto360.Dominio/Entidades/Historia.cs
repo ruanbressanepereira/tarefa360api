@@ -11,7 +11,7 @@ namespace Projeto360.Dominio.Entidades
         public string Descricao { get; set; }
         // public int SprintId { get; set; }
         // public int UsuarioId { get; set; }
-        public Projeto? projeto { get; set; }
+        public Projeto? Projeto { get; set; }
         public EstadoHistoria Estado { get; set; }
         public List<Tarefa> Tarefas {get; set;}
 

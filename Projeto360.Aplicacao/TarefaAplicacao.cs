@@ -126,14 +126,17 @@ namespace Projeto360.Aplicacao
 
         public async Task<int> DeletarTarefaAsync(int tarefaId)
         {
-            try
+            var Id = await _tarefaRepositorio.DeletarAsync(tarefaId);
+            if (Id > 0)
             {
-                return await _tarefaRepositorio.DeletarAsync(tarefaId);
+                return Id;
             }
-            catch (Exception ex)
+            else
             {
                 throw new Exception("Tarefa não encontrada");
             }
+
+
         }
 
 
