@@ -16,7 +16,7 @@ namespace Projeto360.Repositorio.Configuracoes
             builder.Property(h => h.Estado).HasColumnName("EstadoAtual").IsRequired();
             builder.Property(h => h.ProjetoId).HasColumnName("ProjetoId").IsRequired();
 
-            builder.HasOne(h => h.projeto).WithMany(p => p.Historias).HasForeignKey(h => h.ProjetoId);
+            builder.HasOne(h => h.Projeto).WithMany(p => p.Historias).HasForeignKey(h => h.ProjetoId);
 
             // Ainda não necessário:
             // builder.Property(h => h.SprintId).HasColumnName("SprintId").IsRequired();

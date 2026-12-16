@@ -190,13 +190,13 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Historia", b =>
                 {
-                    b.HasOne("Projeto360.Dominio.Entidades.Projeto", "projeto")
+                    b.HasOne("Projeto360.Dominio.Entidades.Projeto", "Projeto")
                         .WithMany("Historias")
                         .HasForeignKey("ProjetoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("projeto");
+                    b.Navigation("Projeto");
                 });
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
