@@ -11,6 +11,12 @@ artifacts/
 *.sqlite
 *.sqlite-shm
 *.sqlite-sqlite-val
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
 
 ############################################
 # Visual Studio
