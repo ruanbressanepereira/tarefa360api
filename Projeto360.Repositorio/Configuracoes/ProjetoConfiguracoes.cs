@@ -14,6 +14,12 @@ namespace Projeto360.Repositorio.Configuracoes
             builder.Property(nameof(Projeto.Nome)).HasMaxLength(100).IsRequired(true);
             builder.Property(nameof(Projeto.Descricao)).HasMaxLength(300);
             builder.Property(nameof(Projeto.Ativo)).HasColumnName("Ativo").IsRequired(true);
+            builder.Property(nameof(Projeto.UsuarioId)).HasColumnName("UsuarioId").IsRequired(true);
+
+            builder
+                .HasOne(p => p.Usuario)
+                .WithMany(u => u.Projetos)
+                .HasForeignKey(p => p.UsuarioId);
         }
     }
 }
