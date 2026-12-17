@@ -96,7 +96,7 @@ using (var scope = app.Services.CreateScope())
         {
             Nome = "Sprint 1",
             DataInicio = DateTime.Now,
-            DataFim = DateTime.Now.AddDays(5),
+            DataFim = DateTime.Now.AddDays(10),
             ProjetoId = 1
         });
         context.SaveChanges();
