@@ -16,10 +16,10 @@ namespace Projeto360.Aplicacao
             {
                 throw new Exception("Projeto não pode ser nulo!");
             }
-
-            if (string.IsNullOrEmpty(projeto.Nome))
+            
+            if (projeto.UsuarioId < 0)
             {
-                throw new Exception("Nome não pode ser vazio.");
+                throw new Exception("Usuario não pode ser nulo");
             }
 
             ValidarInformaçõesProjeto(projeto);
@@ -40,6 +40,7 @@ namespace Projeto360.Aplicacao
 
             projetoDominio.Nome = projeto.Nome;
             projetoDominio.Descricao = projeto.Descricao;
+            projetoDominio.UsuarioId = projeto.UsuarioId;
 
             await _ProjetoRepositorio.AtualizarAsync(projetoDominio);
         }
