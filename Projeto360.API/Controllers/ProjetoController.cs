@@ -31,6 +31,7 @@ namespace Projeto360.API
                 {
                     Nome = projetoCriar.Nome,
                     Descricao = projetoCriar.Descricao,
+                    UsuarioId = projetoCriar.UsuarioId
                 };
                 var projetoId = await _projetoAplicacao.CriarProjetoAsync(projetoDominio);
 
@@ -41,9 +42,7 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
 
-
         }
-
 
         [HttpGet]
         [Route("Obter/{projetoId}")]
@@ -57,7 +56,8 @@ namespace Projeto360.API
                 {
                     Id = projetoDominio.Id,
                     Nome = projetoDominio.Nome,
-                    Descricao = projetoDominio.Descricao
+                    Descricao = projetoDominio.Descricao,
+                    UsuarioId = projetoDominio.UsuarioId
                 };
 
                 return Ok(projetoResposta);
@@ -79,7 +79,8 @@ namespace Projeto360.API
                 {
                     Id = projeto.Id,
                     Nome = projeto.Nome,
-                    Descricao = projeto.Descricao
+                    Descricao = projeto.Descricao,
+                    UsuarioId = projeto.UsuarioId
                 };
 
                 await _projetoAplicacao.AtualizarProjetoAsync(projetoDominio);
@@ -137,7 +138,8 @@ namespace Projeto360.API
                 {
                     Id = projeto.Id,
                     Nome = projeto.Nome,
-                    Descricao = projeto.Descricao
+                    Descricao = projeto.Descricao,
+                    UsuarioId = projeto.UsuarioId
                 }).ToList();
 
                 return Ok(projetos);
