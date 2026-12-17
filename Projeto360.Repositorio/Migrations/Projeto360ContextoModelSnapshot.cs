@@ -67,7 +67,13 @@ namespace Projeto360.Repositorio.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("UsuarioId");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Projetos", (string)null);
                 });
@@ -197,6 +203,17 @@ namespace Projeto360.Repositorio.Migrations
                     b.Navigation("Projeto");
                 });
 
+            modelBuilder.Entity("Projeto360.Dominio.Entidades.Projeto", b =>
+                {
+                    b.HasOne("Projeto360.Dominio.Entidades.Usuario", "Usuario")
+                        .WithMany("Projetos")
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Sprints", b =>
                 {
                     b.HasOne("Projeto360.Dominio.Entidades.Projeto", "Projetos")
@@ -264,6 +281,8 @@ namespace Projeto360.Repositorio.Migrations
 
             modelBuilder.Entity("Projeto360.Dominio.Entidades.Usuario", b =>
                 {
+                    b.Navigation("Projetos");
+
                     b.Navigation("Tarefas");
                 });
 #pragma warning restore 612, 618

@@ -28,5 +28,11 @@ namespace DataAccess.Repositorio
         {
             return await _contexto.Projetos.Where(u => u.Ativo == ativo).ToListAsync();
         }
+        public async Task<int> CalcularProgresso(int projetoId)
+        {
+            var todasTarefas = await _contexto.Tarefas.Where(t => t.ProjetoId == projetoId).CountAsync();
+            var tarefasConcluidas = await _contexto.Tarefas.Where(t => t.Completa == true && t.ProjetoId == projetoId).CountAsync();
+            return tarefasConcluidas*100/todasTarefas;
+        }
     }
 }
