@@ -147,5 +147,20 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpGet]
+        [Route("Progresso")]
+        public async Task<ActionResult> CalcularProgressoDeTarefasAsync([FromQuery] int projetoId)
+        {
+            try
+            {
+                var projetoDominio = await _projetoAplicacao.CalcularProgresso(projetoId);
+                return Ok (projetoDominio);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }
