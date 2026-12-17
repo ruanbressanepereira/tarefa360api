@@ -56,77 +56,8 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<Projeto360Contexto>();
     context.Database.Migrate();
-
-    if (!context.Usuarios.Any())
-    {
-        context.Usuarios.Add(new Usuario
-        {
-            Nome = "Ricardo Dos Santos Silva",
-            Email = "ricardodossantossilva2008@gmail.com",
-            Senha = "rica2008",
-            TipoUsuario = Projeto360.Dominio.Enumeradores.TiposUsuario.Desenvolvedor
-        });
-        context.Usuarios.Add(new Usuario
-        {
-            Nome = "João Pedro",
-            Email = "joaopedro@gmail.com",
-            Senha = "120309",
-            TipoUsuario = Projeto360.Dominio.Enumeradores.TiposUsuario.Desenvolvedor
-        });
-        context.Usuarios.Add(new Usuario
-        {
-            Nome = "Ruan Pereira",
-            Email = "ruanpereira@gmail.com",
-            Senha = "ruan00"
-        });
-        context.SaveChanges();
-    }
-    if (!context.Projetos.Any())
-    {
-        context.Projetos.Add(new Projeto
-        {
-            Nome = "Tarefa360",
-            Descricao = "Sistema complexo SCRUM"
-        });
-        context.SaveChanges();
-    }
-    if (!context.Sprints.Any())
-    {
-        context.Sprints.Add(new Sprints
-        {
-            Nome = "Sprint 1",
-            DataInicio = DateTime.Now,
-            DataFim = DateTime.Now.AddDays(5),
-            ProjetoId = 1
-        });
-        context.SaveChanges();
-    }
-    if (!context.Historias.Any())
-    {
-        context.Historias.Add(new Historia
-        {
-            Nome = "Criar pagina de usuarios",
-            ProjetoId = 1,
-            Descricao = "Criar pagina de usuarios, incluindo login, lista de usuarios, perfis e etc"
-        });
-        context.SaveChanges();
-    }
-    if (!context.Tarefas.Any())
-    {
-        context.Tarefas.Add(new Tarefa
-        {
-            Nome = "Criar tela de listagem de usuarios",
-            ProjetoId = 1,
-            HistoriaId = 1,
-            SprintId = 1,
-            Descricao = "Criar tela responsiva e com demonstração das tabelas de usuarios, alem de botão de editar e remover",
-            Tipo = Projeto360.Dominio.Enumeradores.TipoTarefa.Desenvolvimento,
-            UsuarioId = 1
-        });
-        context.SaveChanges();
-    }
-
 }
+
 
 
 
