@@ -12,5 +12,11 @@ namespace Projeto360.Aplicacao
 
             return usuarioEncontrado;
         }
+
+        public async Task<string> RecuperarSenha(string email, IUsuarioAplicacao usuarioAplicacao)
+        {
+            Usuario usuarioEncontrado = await usuarioAplicacao.ObterPorEmailAsync(email);
+            return usuarioEncontrado.Senha;
+        }
     }
 }

@@ -48,5 +48,17 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
+
+        public async Task<ActionResult> RecuperarSenha([FromBody] string email)
+        {
+            try
+            {
+                return Ok(_loginAplicacao.RecuperarSenha(email, _usuarioAplicacao));
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
