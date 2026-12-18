@@ -24,6 +24,10 @@ namespace DataAccess.Repositorio
         {
             return await _contexto.Usuarios.Where(u => u.Id == usuarioId).Where(u => u.Ativo).FirstOrDefaultAsync();
         }
+        public async Task<Usuario> ObterAsync(int usuarioId, bool ativo)
+        {
+            return await _contexto.Usuarios.FirstOrDefaultAsync(u => u.Id == usuarioId && u.Ativo == ativo);
+        }
         public async Task<Usuario> ObterPorEmailAsync(string email)
         {
             return await _contexto.Usuarios.Where(u => u.Email == email).Where(u => u.Ativo).FirstOrDefaultAsync();

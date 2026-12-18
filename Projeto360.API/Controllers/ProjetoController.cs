@@ -3,6 +3,7 @@ using Projeto360.Dominio.Entidades;
 using Projeto360.API.Models.Request;
 using Projeto360.Aplicacao;
 using Projeto360.API.Models.Respose;
+using Projeto360.API.Models.Response;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -157,9 +158,53 @@ namespace Projeto360.API
             try
             {
                 var projetoDominio = await _projetoAplicacao.CalcularProgresso(projetoId);
-                return Ok (projetoDominio);
+                return Ok(projetoDominio);
             }
             catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet]
+        [Route("ListarUsuariosPorProjeto")]
+        public async Task<ActionResult> ListarUsuariosPorProjetoAsync([FromQuery] int projetoId)
+        {
+            try
+            {
+                var usuarios = await _projetoAplicacao.ListarUsuariosPorProjetoAsync(projetoId);
+                var resposta = usuarios.Select(usuario => new UsuarioResponse
+                {
+                    Id = usuario.Id,
+                    Nome = usuario.Nome,
+                    Email = usuario.Email,
+                    TipoUsuario = usuario.TipoUsuario
+                }).ToList();
+
+                return Ok(resposta);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [Route("AdicionarParticipantes/{projetoId}")]
+        public async Task<ActionResult> AdicionarParticipantesAsync(
+            [FromRoute] int projetoId,
+            [FromBody] List<int> usuariosIds)
+        {
+            try
+            {
+                await _projetoAplicacao.AdicionarParticipantesAsync(projetoId, usuariosIds);
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ArgumentException ex)
             {
                 return BadRequest(ex.Message);
             }

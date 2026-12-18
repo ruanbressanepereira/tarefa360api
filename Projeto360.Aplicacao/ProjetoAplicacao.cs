@@ -16,11 +16,6 @@ namespace Projeto360.Aplicacao
             {
                 throw new Exception("Projeto não pode ser nulo!");
             }
-            
-            if (projeto.UsuarioId < 0)
-            {
-                throw new Exception("Usuario não pode ser nulo");
-            }
 
             ValidarInformaçõesProjeto(projeto);
 
@@ -91,13 +86,30 @@ namespace Projeto360.Aplicacao
         }
         public async Task<int> CalcularProgresso(int projetoId)
         {
-            var projetoDominio = await _ProjetoRepositorio.CalcularProgresso(projetoId);
-
-            if (projetoDominio < 0)
+            return await _ProjetoRepositorio.CalcularProgresso(projetoId);
+        }
+        public async Task<IEnumerable<Usuario>> ListarUsuariosPorProjetoAsync(int projetoId)
+        {
+            return await _ProjetoRepositorio.ListarUsuariosPorProjetoAsync(projetoId);
+        }
+        public async Task AdicionarParticipantesAsync(int projetoId, IReadOnlyCollection<int> usuariosIds)
+        {
+            if (projetoId <= 0)
             {
-                throw new Exception("Sem tarefas existentes.");
+                throw new ArgumentOutOfRangeException(nameof(projetoId), "O ID do projeto deve ser maior que zero.");
             }
-            return projetoDominio;
+
+            if (usuariosIds == null || usuariosIds.Count == 0)
+            {
+                throw new ArgumentException("Informe ao menos um usuário para adicionar.", nameof(usuariosIds));
+            }
+
+            if (usuariosIds.Any(usuarioId => usuarioId <= 0))
+            {
+                throw new ArgumentException("Os IDs dos usuários devem ser maiores que zero.", nameof(usuariosIds));
+            }
+
+            await _ProjetoRepositorio.AdicionarParticipantesAsync(projetoId, usuariosIds);
         }
 
 
@@ -109,8 +121,12 @@ namespace Projeto360.Aplicacao
             {
                 throw new Exception("Nome do projeto não pode ser vazio.");
             }
+            if (Projeto.UsuarioId <= 0)
+            {
+                throw new Exception("O usuário responsável pelo projeto deve ser informado.");
+            }
         }
-        
+
         #endregion
 
     }

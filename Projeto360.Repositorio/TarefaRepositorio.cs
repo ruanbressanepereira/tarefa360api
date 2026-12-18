@@ -45,10 +45,14 @@ namespace DataAccess.Repositorio
         }
         public async Task<int> DeletarAsync(int tarefaId)
         {
-            Tarefa tarefa = _contexto.Tarefas.First(t => t.Id == tarefaId);
+            Tarefa tarefa = await _contexto.Tarefas.FirstOrDefaultAsync(t => t.Id == tarefaId && t.Ativo);
+            if (tarefa == null)
+            {
+                return 0;
+            }
+
             tarefa.Deletar();
-            _contexto.Tarefas.Update(tarefa);
-            _contexto.SaveChanges();
+            await _contexto.SaveChangesAsync();
             return tarefaId;
         }
     }

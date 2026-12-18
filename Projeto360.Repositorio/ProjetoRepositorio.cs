@@ -30,9 +30,57 @@ namespace DataAccess.Repositorio
         }
         public async Task<int> CalcularProgresso(int projetoId)
         {
-            var todasTarefas = await _contexto.Tarefas.Where(t => t.ProjetoId == projetoId).CountAsync();
-            var tarefasConcluidas = await _contexto.Tarefas.Where(t => t.Completa == true && t.ProjetoId == projetoId).CountAsync();
-            return tarefasConcluidas*100/todasTarefas;
+            var todasTarefas = await _contexto.Tarefas
+                .Where(t => t.ProjetoId == projetoId && t.Ativo)
+                .CountAsync();
+            if (todasTarefas == 0)
+            {
+                return 0;
+            }
+
+            var tarefasConcluidas = await _contexto.Tarefas
+                .Where(t => t.Completa && t.ProjetoId == projetoId && t.Ativo)
+                .CountAsync();
+            return tarefasConcluidas * 100 / todasTarefas;
+        }
+        public async Task<IEnumerable<Usuario>> ListarUsuariosPorProjetoAsync(int projetoId)
+        {
+            return await _contexto.Usuarios
+                .Where(u => u.Ativo &&
+                    (u.Projetos.Any(p => p.Id == projetoId && p.Ativo) ||
+                     u.ProjetosParticipados.Any(p => p.Id == projetoId && p.Ativo)))
+                .ToListAsync();
+        }
+        public async Task AdicionarParticipantesAsync(int projetoId, IReadOnlyCollection<int> usuariosIds)
+        {
+            var projeto = await _contexto.Projetos
+                .Include(p => p.Usuarios)
+                .FirstOrDefaultAsync(p => p.Id == projetoId && p.Ativo);
+
+            if (projeto == null)
+            {
+                throw new KeyNotFoundException("Projeto não encontrado ou inativo.");
+            }
+
+            var idsUnicos = usuariosIds.Distinct().ToArray();
+            var usuarios = await _contexto.Usuarios
+                .Where(u => idsUnicos.Contains(u.Id) && u.Ativo)
+                .ToListAsync();
+
+            if (usuarios.Count != idsUnicos.Length)
+            {
+                throw new KeyNotFoundException("Um ou mais usuários não foram encontrados ou estão inativos.");
+            }
+
+            foreach (var usuario in usuarios)
+            {
+                if (!projeto.Usuarios.Any(u => u.Id == usuario.Id))
+                {
+                    projeto.Usuarios.Add(usuario);
+                }
+            }
+
+            await _contexto.SaveChangesAsync();
         }
     }
 }

@@ -20,6 +20,10 @@ namespace Projeto360.Repositorio.Configuracoes
                 .HasOne(p => p.Usuario)
                 .WithMany(u => u.Projetos)
                 .HasForeignKey(p => p.UsuarioId);
+            builder
+                .HasMany(p => p.Usuarios)
+                .WithMany(u => u.ProjetosParticipados)
+                .UsingEntity(j => j.ToTable("ProjetoUsuarios"));
         }
     }
 }

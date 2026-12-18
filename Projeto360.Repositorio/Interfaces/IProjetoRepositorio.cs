@@ -7,4 +7,6 @@ public interface IProjetoRepositorio
     Task<Projeto> ObterAsync(int projetoId, bool Ativo);
     Task<IEnumerable<Projeto>> ListarAsync(bool ativo);
     Task<int> CalcularProgresso(int projetoId);
+    Task<IEnumerable<Usuario>> ListarUsuariosPorProjetoAsync(int projetoId);
+    Task AdicionarParticipantesAsync(int projetoId, IReadOnlyCollection<int> usuariosIds);
 }

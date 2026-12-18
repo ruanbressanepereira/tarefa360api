@@ -108,7 +108,7 @@ namespace Projeto360.Aplicacao
 
         public async Task RestaurarAsync(int usuarioId)
         {
-            var usuarioDominio = await _usuarioRepositorio.ObterAsync(usuarioId);
+            var usuarioDominio = await _usuarioRepositorio.ObterAsync(usuarioId, false);
 
             if (usuarioDominio == null)
             {
