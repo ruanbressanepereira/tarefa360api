@@ -31,6 +31,8 @@ namespace Projeto360.API
                 {
                     Nome = projetoCriar.Nome,
                     Descricao = projetoCriar.Descricao,
+                    UsuarioId = projetoCriar.UsuarioId,
+                    Ativo = true
                 };
                 var projetoId = await _projetoAplicacao.CriarProjetoAsync(projetoDominio);
 

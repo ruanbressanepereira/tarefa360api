@@ -10,6 +10,7 @@ namespace DataAccess.Repositorio
         }
         public async Task<int> SalvarAsync(Projeto projeto)
         {
+            Console.WriteLine(projeto.UsuarioId);
             await _contexto.Projetos.AddAsync(projeto);
             await _contexto.SaveChangesAsync();
 
