@@ -88,6 +88,16 @@ namespace Projeto360.Aplicacao
         {
             return await _ProjetoRepositorio.ListarAsync(ativos);
         }
+        public async Task<int> CalcularProgresso(int projetoId)
+        {
+            var projetoDominio = await _ProjetoRepositorio.CalcularProgresso(projetoId);
+
+            if (projetoDominio < 0)
+            {
+                throw new Exception("Sem tarefas existentes.");
+            }
+            return projetoDominio;
+        }
 
 
 

@@ -10,5 +10,6 @@ namespace Projeto360.Aplicacao
         Task RestaurarProjetoAsync(int projetoId);
         Task<IEnumerable<Projeto>> ListarProjetoAsync(bool ativos);
         Task<Projeto> ObterAsync(int projetoId);
+        Task<int> CalcularProgresso(int projetoId);
     }
 }
