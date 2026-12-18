@@ -49,11 +49,13 @@ namespace Projeto360.API
             }
         }
 
+        [Route("esqueciasenha")]
+        [HttpPost]
         public async Task<ActionResult> RecuperarSenha([FromBody] string email)
         {
             try
             {
-                return Ok(_loginAplicacao.RecuperarSenha(email, _usuarioAplicacao));
+                return Ok(await _loginAplicacao.RecuperarSenha(email, _usuarioAplicacao));
             }
             catch (Exception exception)
             {
