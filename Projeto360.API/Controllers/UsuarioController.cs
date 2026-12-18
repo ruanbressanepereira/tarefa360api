@@ -199,5 +199,18 @@ namespace Projeto360.API
                 return BadRequest(ex.Message);
             }
         }
+        [Route("obterPorEmail")]
+        [HttpPut]
+        public async Task<ActionResult> ObterUsuarioPorEmailAsync([FromBody] string email)
+        {
+            try
+            {
+                return Ok(await _usuarioAplicacao.ObterPorEmailAsync(email));
+            }
+            catch(Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
+        }
     }
 }
