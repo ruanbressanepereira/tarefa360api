@@ -27,7 +27,7 @@ namespace Projeto360.Aplicacao
             }
 
             sprint.DataInicio = sprint.DataInicio.Date;
-            sprint.DataFim = sprint.DataInicio.AddDays(10);
+            sprint.DataFim = sprint.DataInicio.AddDays(7);
 
             return await _sprintsRepositorio.SalvarAsync(sprint);
         }
