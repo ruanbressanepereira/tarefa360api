@@ -56,6 +56,7 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<Projeto360Contexto>();
     context.Database.Migrate();
+<<<<<<< HEAD
 
     if (!context.Usuarios.Any())
     {
@@ -126,7 +127,10 @@ using (var scope = app.Services.CreateScope())
         context.SaveChanges();
     }
 
+=======
+>>>>>>> 3b56034ab8f4c5975e99f34a35683838005f1a0d
 }
+
 
 
 
