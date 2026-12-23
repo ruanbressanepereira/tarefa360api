@@ -6,4 +6,5 @@ public interface IProjetoRepositorio
     Task AtualizarAsync(Projeto projeto);
     Task<Projeto> ObterAsync(int projetoId, bool Ativo);
     Task<IEnumerable<Projeto>> ListarAsync(bool ativo);
+    Task<int> CalcularProgresso(int projetoId);
 }
